@@ -115,7 +115,7 @@ footer{max-width:1280px;margin:auto;padding:10px 16px 50px;color:var(--muted);fo
 </head>
 <body>
 <header><div class="bar">
-  <div class="logo"><img src="icons/icon.svg" alt=""><div><span data-i18n="appName">緣影工坊</span><small>WedFilm Studio v1.2.0</small></div></div>
+  <div class="logo"><img src="icons/icon.svg" alt=""><div><span data-i18n="appName">緣影工坊</span><small>WedFilm Studio v2.0.0</small></div></div>
   <div class="seg" role="group" aria-label="mode">
     <button id="modeSimple" aria-pressed="true" data-i18n="modeSimple">一般模式</button>
     <button id="modeAdv" aria-pressed="false" data-i18n="modeAdv">進階模式</button>
@@ -340,6 +340,75 @@ footer{max-width:1280px;margin:auto;padding:10px 16px 50px;color:var(--muted);fo
 <button class="btn soft small" data-suite="座位圖">座位圖 PNG</button>
 <button class="btn soft small" data-suite="喜帖">喜帖 PNG</button></div></details>
 </section>
+
+    <section class="card" id="s9"><h2><span class="no">9</span><span>v2 專業工具箱</span></h2>
+<p class="hint">即日快剪、賓客祝福、舊相修復、旅拍地圖、週年續集、專業版多客戶、口述影像——全部本機運作，唔上傳、冇廣告。</p>
+
+<details open><summary>🎥 即日快剪模式（婚禮當日大掣流程）</summary>
+<p class="hint">三步：① 匯入今日相片影片 ② 自動按時間排入快剪分鏡 ③ 一鍵預覽／輸出。朝早拍、夜晚宴會播。</p>
+<div class="row"><label class="btn" style="margin:0;font-size:1.1em;padding:16px 22px">① 匯入當日相片／影片<input type="file" id="sdeFiles" accept="image/*,video/*" multiple hidden></label>
+<button class="btn" id="sdeAuto" style="font-size:1.1em;padding:16px 22px">② 自動排片</button>
+<button class="btn ghost" id="sdePlay" style="font-size:1.1em;padding:16px 22px">③ 預覽播放</button>
+<button class="btn soft" id="sdeExport" style="font-size:1.1em;padding:16px 22px">輸出影片</button></div>
+<p class="hint" id="sdeStatus">未匯入當日素材。</p></details>
+
+<details><summary>💌 賓客祝福收集（本機原型）</summary>
+<p class="hint">本機版：賓客祝福文字／相片由你匯入，加入影片謝幕前。⚠ 公開 QR 收集需要公開後端部署＋私隱同意設計，必須經 Kenny 批准先可開通——本版唔會開任何公開收集，QR 只係設計說明。</p>
+<div class="two"><div><label>賓客名字</label><input type="text" id="blessName" placeholder="例如：阿 May"></div>
+<div><label>祝福說話</label><input type="text" id="blessMsg" placeholder="例如：白頭到老，永結同心！"></div></div>
+<div class="row"><button class="btn soft small" id="blessAdd">＋ 加入祝福</button>
+<label class="btn soft small" style="margin:0">匯入祝福相片<input type="file" id="blessPhoto" accept="image/*" multiple hidden></label>
+<button class="btn soft small" id="blessToScenes">將祝福加入分鏡</button>
+<button class="btn soft small" id="blessExport">匯出祝福清單＋QR 設計說明</button></div>
+<div id="blessList" class="hint"></div></details>
+
+<details><summary>🖼 舊相修復／上色引導＋三生三世角色鎖定</summary>
+<p class="hint">本機修復：揀一張已上載相片，套用褪色校正＋對比＋暖色還原，輸出 PNG（原相唔會被改）。嚴重破損／黑白上色建議用 AI 工具，提示詞喺下面一併匯出。</p>
+<div class="row"><select id="restoreSel" style="max-width:320px"></select>
+<button class="btn soft small" id="restoreBtn">修復預覽</button>
+<button class="btn soft small" id="restoreDl">下載修復版 PNG</button>
+<button class="btn soft small" id="restorePrompt">匯出 AI 修復／上色提示詞</button></div>
+<canvas id="restoreCanvas" width="960" height="540" style="width:100%;max-width:640px;border-radius:12px;background:#f3e9dc" aria-label="舊相修復預覽"></canvas>
+<h3>三生三世角色一致性鎖定</h3>
+<p class="hint">一撳填入三世造型鎖定（同一面孔、唔同年代服裝），交接包自動帶埋，AI 生成三世都係同一對新人。</p>
+<div class="row"><button class="btn soft small" id="lockEras">套用三世造型鎖定</button>
+<button class="btn soft small" id="lockSheet">匯出角色一致性設定表</button></div>
+<p class="hint" id="lockStatus"></p></details>
+
+<details><summary>🗺 旅拍地圖路線動畫</summary>
+<p class="hint">本機繪製簡化路線圖（唔用未授權地圖圖磚）：輸入地點，自動畫路線＋地標，播放時光點沿路線行；可加入分鏡做開場。</p>
+<label>地點（用、分隔，最多 8 個）</label>
+<input type="text" id="mapStops" value="香港、台北、京都、巴黎">
+<div class="row"><button class="btn soft small" id="mapDraw">繪製路線圖</button>
+<button class="btn soft small" id="mapPlay">播放路線動畫</button>
+<button class="btn soft small" id="mapToScene">加入分鏡</button>
+<button class="btn soft small" id="mapDl">下載路線圖 PNG</button></div>
+<canvas id="mapCanvas" width="1280" height="720" style="width:100%;max-width:720px;border-radius:12px;background:#eef6f1" aria-label="旅拍路線圖"></canvas></details>
+
+<details><summary>🎂 週年續集／時光膠囊</summary>
+<p class="hint">婚禮片唔係終點：生成週年續集分鏡，或者封存時光膠囊，到指定年份先開。</p>
+<div class="row"><select id="anniYear" style="max-width:200px"><option value="1">1 週年（紙婚）</option><option value="5">5 週年（木婚）</option><option value="10">10 週年（錫婚）</option><option value="25">25 週年（銀婚）</option><option value="50">50 週年（金婚）</option></select>
+<button class="btn soft small" id="anniGen">生成週年續集分鏡</button>
+<button class="btn soft small" id="capsuleExport">封存時光膠囊（匯出）</button></div>
+<p class="hint" id="anniStatus"></p></details>
+
+<details><summary>💼 攝影師／婚禮策劃專業版（多客戶專案）</summary>
+<p class="hint">本機多客戶管理：儲存每個客戶嘅專案快照（新人資料＋分鏡），隨時切換。資料只存你部裝置，唔上傳；匯出剔除 Key。</p>
+<div class="two"><div><label>客戶名稱</label><input type="text" id="clientName" placeholder="例如：陳生陳太 2027-03"></div>
+<div><label>已儲存客戶</label><select id="clientSel"></select></div></div>
+<div class="row"><button class="btn soft small" id="clientSave">儲存目前專案到客戶</button>
+<button class="btn soft small" id="clientLoad">載入所選客戶</button>
+<button class="btn soft small" id="clientDel">刪除所選客戶</button>
+<button class="btn soft small" id="clientExport">匯出客戶清單</button></div>
+<p class="hint" id="clientStatus"></p></details>
+
+<details><summary>🎧 口述影像版（畫面描述軌）</summary>
+<p class="hint">為視障賓客而設：逐場生成畫面描述，匯出口述影像稿＋描述版 SRT，可用朗讀即場播。</p>
+<div class="row"><button class="btn soft small" id="adGen">生成口述影像稿</button>
+<button class="btn soft small" id="adExport">匯出口述影像稿＋SRT</button>
+<button class="btn soft small" id="adRead">朗讀目前場景描述</button></div>
+<textarea id="adText" rows="6" readonly placeholder="撳「生成口述影像稿」後，逐場畫面描述會出現喺度，可直接修改。"></textarea></details>
+</section>
 </main>
 
   <aside class="previewCol">
@@ -359,7 +428,7 @@ footer{max-width:1280px;margin:auto;padding:10px 16px 50px;color:var(--muted);fo
   </div>
 </div>
 <footer>
-  <span data-i18n="foot1">緣影工坊 WedFilm Studio v1.2.0 · 相片影片只喺你裝置處理 · 素材搜尋由 Openverse／Pixabay 提供（Made with Openverse）</span><br>
+  <span data-i18n="foot1">緣影工坊 WedFilm Studio v2.0.0 · 相片影片只喺你裝置處理 · 素材搜尋由 Openverse／Pixabay 提供（Made with Openverse）</span><br>
   <span>WebApp 版：用 Safari／Chrome 開啟後「加入主畫面」即可安裝（首次開啟需要網絡，之後離線可用；免登入，相片同 Key 只存裝置）。iPad Safari 限制：WebM 輸出支援視版本而定、背景渲染會暫停、大檔案受儲存配額限制——iPad 適合編輯預覽同分享版輸出，專業 MP4 用桌面 FFmpeg 伴侶渲染。</span><br><span data-i18n="foot2">名稱為工作名，商標／域名／社交帳號未查冊，公開採用前需查核。</span>
 </footer>
 <div class="toast" id="toast" hidden></div>
@@ -371,9 +440,9 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 
 /* ---------- i18n ---------- */
 const I18N={
-"zh-Hant":{appName:"緣影工坊",modeSimple:"一般模式",modeAdv:"進階模式",heroTitle:"由小時候，到三生三世，<br>拍成屬於你哋嘅婚禮電影",heroSub:"揀故事範本、加相片影片、配音樂音效，再用 AI 動畫提示詞補齊夢幻場面。所有相片只喺你部裝置處理，唔會上傳。",st1:"1 揀故事",st2:"2 填資料",st3:"3 分鏡",st4:"4 素材庫",st5:"5 風格音樂",st6:"6 AI 助手",st7:"7 輸出",t1:"揀一個故事範本",t1h:"專業婚禮片唔係相片輪播，係講故事。揀範本後自動生成分鏡，之後逐場改都得。",t2:"新人資料",groom:"新郎名字",bride:"新娘名字",wdate:"婚禮日期",venue:"場地",story:"你哋嘅故事要點（AI 寫旁白會用）",genScenes:"✨ 按範本生成分鏡劇本",demo:"用示範素材即刻試播",privacyNote:"🔒 相片、影片、音樂只喺你部裝置讀取同剪接，唔會上傳去任何伺服器。",t3:"分鏡劇本",t3h:"每場改標題、字幕、旁白、秒數同素材。一般模式改字幕就夠；進階模式可調轉場、音效同 AI 提示詞。",addScene:"＋ 加一場",t4:"素材庫：相片・影片・音樂・音效",t4h:"可以上載自己嘅素材，或者去免費素材庫搜尋。程式會幫你記錄每個素材嘅來源同授權，輸出時一併匯出鳴謝清單。",upMedia:"⬆ 上載相片／影片",upAudio:"⬆ 上載音樂／音效",libImage:"🖼 圖片庫",libVideo:"🎬 影片庫",libAudio:"🎵 音樂庫",libSfx:"🔔 音效庫",libQuery:"搜尋詞（英文結果較多）",libSource:"素材來源",pixabayKey:"Pixabay 免費 API Key（只存你部裝置）",pexelsKey:"Pexels API Key（如你已有；新申請暫停中）",libSearch:"🔍 搜尋素材",myAssets:"我嘅素材",licTitle:"授權紀錄中心",exportCredits:"匯出鳴謝／授權清單",t5:"風格與音樂",ratio:"畫面比例",music:"背景音樂",bpm:"音樂 BPM（節拍）",beatHint:"節拍建議",applyBeat:"按節拍重設每場秒數",churchMode:"⛪ 教會婚禮模式（永不賣廣告）",t6:"AI 助手（可選）",t6h:"冇 AI Key 都用到全部本機功能：範本旁白、逐場動畫提示詞一鍵複製去即夢／可靈／Runway 生成，再匯入返嚟。有 Key 就可即場生成旁白文案。",aiNarration:"✍ 生成旁白文案",aiPrompts:"🎞 生成逐場 AI 動畫提示詞",exportPrompts:"匯出提示詞包",keyTitle:"AI Key 設定（預設 5 個、可加至 10 個，只存你部裝置）",keyGuide:"建議次序：① 本地 Ollama／LM Studio（完全本機、唔上傳，需電腦硬件，模型約 2–8GB）② 免費額度唔綁卡嘅雲端 Key ③ 付費 Key（費用自付）。Key 只存你部裝置，匯出專案會自動剔除；額度用完會降級本機範本，唔會彈付費升級。",t7:"預覽與輸出",t7h:"右邊（手機喺上面）即時預覽。輸出影片係 WebM 格式，宴會電腦同手機大多播到；如需 MP4，可用免費轉檔工具轉換。",exportVideo:"🎬 輸出影片 WebM",cancel:"取消",posterTitle:"海報／邀請圖（PNG）",poster169:"封面 16:9",poster916:"手機 9:16",poster11:"方形 1:1",posterCard:"邀請卡 A6",moreExport:"其他匯出",exportSrt:"字幕 SRT",exportStoryboard:"分鏡表",exportProject:"專案 JSON",importProject:"匯入專案",a11yTitle:"易用設定（長者／SEN）",optBig:"大字體",optContrast:"高對比",optMotion:"減少動畫",readAloud:"🔊 朗讀目前字幕",kbdPlay:"播放／暫停",kbdScene:"上一場／下一場",play:"▶ 播放預覽",pause:"⏸ 暫停",tipTitle:"專業小貼士",foot1:"緣影工坊 WedFilm Studio v1.2.0 · 相片影片只喺你裝置處理 · 素材搜尋由 Openverse／Pixabay 提供（Made with Openverse）",foot2:"免費、冇廣告、任何人可用；開源 MIT。商標／域名／社交帳號未查冊。",scene:"場",caption:"字幕",narration:"旁白",seconds:"秒數",asset:"素材",transition:"轉場",sfx:"音效",promptZh:"AI 提示詞（中文）",promptEn:"AI Prompt (EN)",copy:"複製",none:"（無）",demoAsset:"示範素材",ownAsset:"自己上載",total:"全片約",sec:"秒",searching:"搜尋緊…",noResult:"搵唔到結果，試下換搜尋詞。",needKey:"呢個來源需要免費 Key：喺進階模式填入，或者改用 Openverse（免 Key）。",added:"已加入素材",setMusic:"設為背景音樂",addToScene:"加入目前場景",localGen:"本機範本生成（未用 AI Key）",aiGen:"AI 生成完成",aiFail:"AI 連線失敗，已降級本機範本。",exporting:"輸出緊影片（實時錄製，請勿切換分頁）…",exportDone:"影片輸出完成，已下載。",exportNo:"呢個瀏覽器唔支援 MediaRecorder，請用 Chrome／Edge，或先輸出海報同分鏡表。",saved:"已儲存喺你部裝置",updateAvail:"有新版本可用，稍後更新都得。",musicNone:"（未揀音樂）",synthMusic:"內置合成音樂",comboTitle:"⚡ 一鍵預設組合（唔使逐樣揀）",comboHint:"一撳套用範本＋風格＋音樂節奏＋尺寸＋字幕樣式，之後逐樣改都得。",batchExport:"📦 一鍵批量輸出三尺寸",batchHint:"一次過出齊 16:9 大螢幕＋9:16 Reels＋1:1 方版海報 PNG。",ttsTitle:"🎙 Edge TTS 廣東話旁白（免費免 Key）",stockMatch:"一鍵配空鏡",kwLabel:"空鏡關鍵詞",subStyle:"字幕樣式",beatCalc:b=>`每拍 ${(60/b).toFixed(2)} 秒；建議每場 8 拍 ≈ ${(480/b).toFixed(1)} 秒，慢歌可 12 拍。`},
-"zh-Hans":{appName:"缘影工坊",modeSimple:"一般模式",modeAdv:"进阶模式",heroTitle:"从小时候，到三生三世，<br>拍成属于你们的婚礼电影",heroSub:"选故事范本、加照片影片、配音乐音效，再用 AI 动画提示词补齐梦幻场面。所有照片只在你的装置处理，不会上传。",st1:"1 选故事",st2:"2 填资料",st3:"3 分镜",st4:"4 素材库",st5:"5 风格音乐",st6:"6 AI 助手",st7:"7 输出",t1:"选一个故事范本",t1h:"专业婚礼片不是照片轮播，是讲故事。选范本后自动生成分镜，之后逐场改都可以。",t2:"新人资料",groom:"新郎名字",bride:"新娘名字",wdate:"婚礼日期",venue:"场地",story:"你们的故事要点（AI 写旁白会用）",genScenes:"✨ 按范本生成分镜剧本",demo:"用示范素材立刻试播",privacyNote:"🔒 照片、影片、音乐只在你的装置读取和剪接，不会上传到任何服务器。",t3:"分镜剧本",t3h:"每场改标题、字幕、旁白、秒数和素材。一般模式改字幕就够；进阶模式可调转场、音效和 AI 提示词。",addScene:"＋ 加一场",t4:"素材库：照片・影片・音乐・音效",t4h:"可以上传自己的素材，或去免费素材库搜索。程式会帮你记录每个素材的来源和授权，输出时一并导出鸣谢清单。",upMedia:"⬆ 上传照片／影片",upAudio:"⬆ 上传音乐／音效",libImage:"🖼 图片库",libVideo:"🎬 影片库",libAudio:"🎵 音乐库",libSfx:"🔔 音效库",libQuery:"搜索词（英文结果较多）",libSource:"素材来源",pixabayKey:"Pixabay 免费 API Key（只存你的装置）",pexelsKey:"Pexels API Key（如你已有；新申请暂停中）",libSearch:"🔍 搜索素材",myAssets:"我的素材",licTitle:"授权记录中心",exportCredits:"导出鸣谢／授权清单",t5:"风格与音乐",ratio:"画面比例",music:"背景音乐",bpm:"音乐 BPM（节拍）",beatHint:"节拍建议",applyBeat:"按节拍重设每场秒数",churchMode:"⛪ 教会婚礼模式（永不卖广告）",t6:"AI 助手（可选）",t6h:"没有 AI Key 也能用全部本机功能：范本旁白、逐场动画提示词一键复制去即梦／可灵／Runway 生成，再导入回来。有 Key 就可即场生成旁白文案。",aiNarration:"✍ 生成旁白文案",aiPrompts:"🎞 生成逐场 AI 动画提示词",exportPrompts:"导出提示词包",keyTitle:"AI Key 设置（预设 5 个、可加至 10 个，只存你的装置）",keyGuide:"建议次序：① 本地 Ollama／LM Studio（完全本机、不上传，需电脑硬件，模型约 2–8GB）② 免费额度不绑卡的云端 Key ③ 付费 Key（费用自付）。Key 只存你的装置，导出项目会自动剔除；额度用完会降级本机范本，不会弹付费升级。",t7:"预览与输出",t7h:"右边（手机在上面）即时预览。输出影片是 WebM 格式，宴会电脑和手机大多播到；如需 MP4，可用免费转档工具转换。",exportVideo:"🎬 输出影片 WebM",cancel:"取消",posterTitle:"海报／邀请图（PNG）",poster169:"封面 16:9",poster916:"手机 9:16",poster11:"方形 1:1",posterCard:"邀请卡 A6",moreExport:"其他导出",exportSrt:"字幕 SRT",exportStoryboard:"分镜表",exportProject:"项目 JSON",importProject:"导入项目",a11yTitle:"易用设置（长者／SEN）",optBig:"大字体",optContrast:"高对比",optMotion:"减少动画",readAloud:"🔊 朗读目前字幕",kbdPlay:"播放／暂停",kbdScene:"上一场／下一场",play:"▶ 播放预览",pause:"⏸ 暂停",tipTitle:"专业小贴士",foot1:"缘影工坊 WedFilm Studio v1.2.0 · 照片影片只在你的装置处理 · 素材搜索由 Openverse／Pixabay 提供（Made with Openverse）",foot2:"免费、无广告、任何人可用；开源 MIT。商标／域名／社交账号未查册。",scene:"场",caption:"字幕",narration:"旁白",seconds:"秒数",asset:"素材",transition:"转场",sfx:"音效",promptZh:"AI 提示词（中文）",promptEn:"AI Prompt (EN)",copy:"复制",none:"（无）",demoAsset:"示范素材",ownAsset:"自己上传",total:"全片约",sec:"秒",searching:"搜索中…",noResult:"找不到结果，试下换搜索词。",needKey:"这个来源需要免费 Key：在进阶模式填入，或改用 Openverse（免 Key）。",added:"已加入素材",setMusic:"设为背景音乐",addToScene:"加入目前场景",localGen:"本机范本生成（未用 AI Key）",aiGen:"AI 生成完成",aiFail:"AI 连线失败，已降级本机范本。",exporting:"输出影片中（实时录制，请勿切换分页）…",exportDone:"影片输出完成，已下载。",exportNo:"这个浏览器不支持 MediaRecorder，请用 Chrome／Edge，或先输出海报和分镜表。",saved:"已储存在你的装置",updateAvail:"有新版本可用，稍后更新也可以。",musicNone:"（未选音乐）",synthMusic:"内置合成音乐",comboTitle:"⚡ 一键预设组合（不用逐样选）",comboHint:"一按套用范本＋风格＋音乐节奏＋尺寸＋字幕样式，之后逐样改都可以。",batchExport:"📦 一键批量输出三尺寸",batchHint:"一次过出齐 16:9 大荧幕＋9:16 Reels＋1:1 方版海报 PNG。",ttsTitle:"🎙 Edge TTS 广东话旁白（免费免 Key）",stockMatch:"一键配空镜",kwLabel:"空镜关键词",subStyle:"字幕样式",beatCalc:b=>`每拍 ${(60/b).toFixed(2)} 秒；建议每场 8 拍 ≈ ${(480/b).toFixed(1)} 秒，慢歌可 12 拍。`},
-"en":{appName:"WedFilm Studio",modeSimple:"Simple",modeAdv:"Advanced",heroTitle:"From childhood to three lifetimes,<br>your wedding film, your story",heroSub:"Pick a story template, add photos and clips, score it with music and sound effects, and fill dream scenes with AI animation prompts. Photos never leave your device.",st1:"1 Story",st2:"2 Details",st3:"3 Scenes",st4:"4 Library",st5:"5 Style & Music",st6:"6 AI",st7:"7 Export",t1:"Choose a story template",t1h:"A professional wedding film tells a story — it is not a slideshow. Pick a template to auto-build scenes, then edit each one.",t2:"Couple details",groom:"Groom's name",bride:"Bride's name",wdate:"Wedding date",venue:"Venue",story:"Your story points (used by AI narration)",genScenes:"✨ Generate scenes from template",demo:"Try instantly with demo assets",privacyNote:"🔒 Photos, clips and music are read and edited only on your device — never uploaded.",t3:"Storyboard",t3h:"Edit title, caption, narration, duration and asset per scene. Simple mode: captions are enough. Advanced: transitions, SFX, AI prompts.",addScene:"＋ Add scene",t4:"Library: photos · video · music · SFX",t4h:"Upload your own media or search free stock libraries. Sources and licences are recorded and exported as a credits list.",upMedia:"⬆ Upload photos / video",upAudio:"⬆ Upload music / SFX",libImage:"🖼 Images",libVideo:"🎬 Video",libAudio:"🎵 Music",libSfx:"🔔 Sound FX",libQuery:"Search terms (English works best)",libSource:"Source",pixabayKey:"Pixabay free API key (stored on device only)",pexelsKey:"Pexels API key (if you have one; new keys paused)",libSearch:"🔍 Search library",myAssets:"My assets",licTitle:"Licence record centre",exportCredits:"Export credits / licences",t5:"Style & music",ratio:"Aspect ratio",music:"Background music",bpm:"Music BPM",beatHint:"Beat guide",applyBeat:"Reset scene lengths to beat",churchMode:"⛪ Church wedding mode (never any ads)",t6:"AI assistant (optional)",t6h:"Everything local works without an AI key: template narration and per-scene animation prompts to paste into Jimeng / Kling / Runway, then import the clips back. With a key, narration is generated live.",aiNarration:"✍ Generate narration",aiPrompts:"🎞 Generate AI animation prompts",exportPrompts:"Export prompt pack",keyTitle:"AI keys (5 default, up to 10, device only)",keyGuide:"Recommended order: ① Local Ollama / LM Studio (fully on-device, needs hardware, models ~2–8GB) ② Free-tier cloud keys with no card ③ Paid keys (your cost). Keys stay on your device and are stripped from exports; when quota runs out it falls back locally — no upsell pop-ups.",t7:"Preview & export",t7h:"Live preview on the right (top on phones). Video exports as WebM, playable on most venue PCs and phones; convert to MP4 with a free tool if needed.",exportVideo:"🎬 Export video (WebM)",cancel:"Cancel",posterTitle:"Poster / invitation image (PNG)",poster169:"Cover 16:9",poster916:"Phone 9:16",poster11:"Square 1:1",posterCard:"Invitation A6",moreExport:"More exports",exportSrt:"Subtitles SRT",exportStoryboard:"Storyboard",exportProject:"Project JSON",importProject:"Import project",a11yTitle:"Accessibility (seniors / SEN)",optBig:"Large text",optContrast:"High contrast",optMotion:"Reduce motion",readAloud:"🔊 Read current caption",kbdPlay:"Play / pause",kbdScene:"Previous / next scene",play:"▶ Play preview",pause:"⏸ Pause",tipTitle:"Pro tip",foot1:"WedFilm Studio v1.2.0 · Media stays on your device · Library search by Openverse / Pixabay (Made with Openverse)",foot2:"Free, ad-free, for everyone; open source (MIT). Trademark / domain / social handles not yet checked.",scene:"Scene",caption:"Caption",narration:"Narration",seconds:"Seconds",asset:"Asset",transition:"Transition",sfx:"Sound FX",promptZh:"AI prompt (Chinese)",promptEn:"AI Prompt (EN)",copy:"Copy",none:"(none)",demoAsset:"Demo asset",ownAsset:"Your upload",total:"Total ≈",sec:"s",searching:"Searching…",noResult:"No results — try other terms.",needKey:"This source needs a free key: add it in Advanced mode, or use Openverse (no key).",added:"Asset added",setMusic:"Set as music",addToScene:"Add to current scene",localGen:"Local template generation (no AI key used)",aiGen:"AI generation complete",aiFail:"AI connection failed — fell back to local templates.",exporting:"Exporting video (real-time recording, keep this tab open)…",exportDone:"Video exported and downloaded.",exportNo:"This browser lacks MediaRecorder — use Chrome/Edge, or export poster and storyboard first.",saved:"Saved on your device",updateAvail:"A new version is available — update whenever you like.",musicNone:"(no music)",synthMusic:"Built-in synth music",comboTitle:"⚡ One-tap preset combos",comboHint:"Apply template + style + music tempo + ratio + subtitle style in one tap; tweak anything after.",batchExport:"📦 Batch export 3 sizes",batchHint:"16:9 big screen + 9:16 Reels + 1:1 square posters in one go.",ttsTitle:"🎙 Edge TTS Cantonese narration (free, no key)",stockMatch:"Match B-roll",kwLabel:"B-roll keywords",subStyle:"Subtitle style",beatCalc:b=>`One beat = ${(60/b).toFixed(2)}s; try 8 beats per scene ≈ ${(480/b).toFixed(1)}s, or 12 for slow songs.`}};
+"zh-Hant":{appName:"緣影工坊",modeSimple:"一般模式",modeAdv:"進階模式",heroTitle:"由小時候，到三生三世，<br>拍成屬於你哋嘅婚禮電影",heroSub:"揀故事範本、加相片影片、配音樂音效，再用 AI 動畫提示詞補齊夢幻場面。所有相片只喺你部裝置處理，唔會上傳。",st1:"1 揀故事",st2:"2 填資料",st3:"3 分鏡",st4:"4 素材庫",st5:"5 風格音樂",st6:"6 AI 助手",st7:"7 輸出",t1:"揀一個故事範本",t1h:"專業婚禮片唔係相片輪播，係講故事。揀範本後自動生成分鏡，之後逐場改都得。",t2:"新人資料",groom:"新郎名字",bride:"新娘名字",wdate:"婚禮日期",venue:"場地",story:"你哋嘅故事要點（AI 寫旁白會用）",genScenes:"✨ 按範本生成分鏡劇本",demo:"用示範素材即刻試播",privacyNote:"🔒 相片、影片、音樂只喺你部裝置讀取同剪接，唔會上傳去任何伺服器。",t3:"分鏡劇本",t3h:"每場改標題、字幕、旁白、秒數同素材。一般模式改字幕就夠；進階模式可調轉場、音效同 AI 提示詞。",addScene:"＋ 加一場",t4:"素材庫：相片・影片・音樂・音效",t4h:"可以上載自己嘅素材，或者去免費素材庫搜尋。程式會幫你記錄每個素材嘅來源同授權，輸出時一併匯出鳴謝清單。",upMedia:"⬆ 上載相片／影片",upAudio:"⬆ 上載音樂／音效",libImage:"🖼 圖片庫",libVideo:"🎬 影片庫",libAudio:"🎵 音樂庫",libSfx:"🔔 音效庫",libQuery:"搜尋詞（英文結果較多）",libSource:"素材來源",pixabayKey:"Pixabay 免費 API Key（只存你部裝置）",pexelsKey:"Pexels API Key（如你已有；新申請暫停中）",libSearch:"🔍 搜尋素材",myAssets:"我嘅素材",licTitle:"授權紀錄中心",exportCredits:"匯出鳴謝／授權清單",t5:"風格與音樂",ratio:"畫面比例",music:"背景音樂",bpm:"音樂 BPM（節拍）",beatHint:"節拍建議",applyBeat:"按節拍重設每場秒數",churchMode:"⛪ 教會婚禮模式（永不賣廣告）",t6:"AI 助手（可選）",t6h:"冇 AI Key 都用到全部本機功能：範本旁白、逐場動畫提示詞一鍵複製去即夢／可靈／Runway 生成，再匯入返嚟。有 Key 就可即場生成旁白文案。",aiNarration:"✍ 生成旁白文案",aiPrompts:"🎞 生成逐場 AI 動畫提示詞",exportPrompts:"匯出提示詞包",keyTitle:"AI Key 設定（預設 5 個、可加至 10 個，只存你部裝置）",keyGuide:"建議次序：① 本地 Ollama／LM Studio（完全本機、唔上傳，需電腦硬件，模型約 2–8GB）② 免費額度唔綁卡嘅雲端 Key ③ 付費 Key（費用自付）。Key 只存你部裝置，匯出專案會自動剔除；額度用完會降級本機範本，唔會彈付費升級。",t7:"預覽與輸出",t7h:"右邊（手機喺上面）即時預覽。輸出影片係 WebM 格式，宴會電腦同手機大多播到；如需 MP4，可用免費轉檔工具轉換。",exportVideo:"🎬 輸出影片 WebM",cancel:"取消",posterTitle:"海報／邀請圖（PNG）",poster169:"封面 16:9",poster916:"手機 9:16",poster11:"方形 1:1",posterCard:"邀請卡 A6",moreExport:"其他匯出",exportSrt:"字幕 SRT",exportStoryboard:"分鏡表",exportProject:"專案 JSON",importProject:"匯入專案",a11yTitle:"易用設定（長者／SEN）",optBig:"大字體",optContrast:"高對比",optMotion:"減少動畫",readAloud:"🔊 朗讀目前字幕",kbdPlay:"播放／暫停",kbdScene:"上一場／下一場",play:"▶ 播放預覽",pause:"⏸ 暫停",tipTitle:"專業小貼士",foot1:"緣影工坊 WedFilm Studio v2.0.0 · 相片影片只喺你裝置處理 · 素材搜尋由 Openverse／Pixabay 提供（Made with Openverse）",foot2:"免費、冇廣告、任何人可用；開源 MIT。商標／域名／社交帳號未查冊。",scene:"場",caption:"字幕",narration:"旁白",seconds:"秒數",asset:"素材",transition:"轉場",sfx:"音效",promptZh:"AI 提示詞（中文）",promptEn:"AI Prompt (EN)",copy:"複製",none:"（無）",demoAsset:"示範素材",ownAsset:"自己上載",total:"全片約",sec:"秒",searching:"搜尋緊…",noResult:"搵唔到結果，試下換搜尋詞。",needKey:"呢個來源需要免費 Key：喺進階模式填入，或者改用 Openverse（免 Key）。",added:"已加入素材",setMusic:"設為背景音樂",addToScene:"加入目前場景",localGen:"本機範本生成（未用 AI Key）",aiGen:"AI 生成完成",aiFail:"AI 連線失敗，已降級本機範本。",exporting:"輸出緊影片（實時錄製，請勿切換分頁）…",exportDone:"影片輸出完成，已下載。",exportNo:"呢個瀏覽器唔支援 MediaRecorder，請用 Chrome／Edge，或先輸出海報同分鏡表。",saved:"已儲存喺你部裝置",updateAvail:"有新版本可用，稍後更新都得。",musicNone:"（未揀音樂）",synthMusic:"內置合成音樂",comboTitle:"⚡ 一鍵預設組合（唔使逐樣揀）",comboHint:"一撳套用範本＋風格＋音樂節奏＋尺寸＋字幕樣式，之後逐樣改都得。",batchExport:"📦 一鍵批量輸出三尺寸",batchHint:"一次過出齊 16:9 大螢幕＋9:16 Reels＋1:1 方版海報 PNG。",ttsTitle:"🎙 Edge TTS 廣東話旁白（免費免 Key）",stockMatch:"一鍵配空鏡",kwLabel:"空鏡關鍵詞",subStyle:"字幕樣式",beatCalc:b=>`每拍 ${(60/b).toFixed(2)} 秒；建議每場 8 拍 ≈ ${(480/b).toFixed(1)} 秒，慢歌可 12 拍。`},
+"zh-Hans":{appName:"缘影工坊",modeSimple:"一般模式",modeAdv:"进阶模式",heroTitle:"从小时候，到三生三世，<br>拍成属于你们的婚礼电影",heroSub:"选故事范本、加照片影片、配音乐音效，再用 AI 动画提示词补齐梦幻场面。所有照片只在你的装置处理，不会上传。",st1:"1 选故事",st2:"2 填资料",st3:"3 分镜",st4:"4 素材库",st5:"5 风格音乐",st6:"6 AI 助手",st7:"7 输出",t1:"选一个故事范本",t1h:"专业婚礼片不是照片轮播，是讲故事。选范本后自动生成分镜，之后逐场改都可以。",t2:"新人资料",groom:"新郎名字",bride:"新娘名字",wdate:"婚礼日期",venue:"场地",story:"你们的故事要点（AI 写旁白会用）",genScenes:"✨ 按范本生成分镜剧本",demo:"用示范素材立刻试播",privacyNote:"🔒 照片、影片、音乐只在你的装置读取和剪接，不会上传到任何服务器。",t3:"分镜剧本",t3h:"每场改标题、字幕、旁白、秒数和素材。一般模式改字幕就够；进阶模式可调转场、音效和 AI 提示词。",addScene:"＋ 加一场",t4:"素材库：照片・影片・音乐・音效",t4h:"可以上传自己的素材，或去免费素材库搜索。程式会帮你记录每个素材的来源和授权，输出时一并导出鸣谢清单。",upMedia:"⬆ 上传照片／影片",upAudio:"⬆ 上传音乐／音效",libImage:"🖼 图片库",libVideo:"🎬 影片库",libAudio:"🎵 音乐库",libSfx:"🔔 音效库",libQuery:"搜索词（英文结果较多）",libSource:"素材来源",pixabayKey:"Pixabay 免费 API Key（只存你的装置）",pexelsKey:"Pexels API Key（如你已有；新申请暂停中）",libSearch:"🔍 搜索素材",myAssets:"我的素材",licTitle:"授权记录中心",exportCredits:"导出鸣谢／授权清单",t5:"风格与音乐",ratio:"画面比例",music:"背景音乐",bpm:"音乐 BPM（节拍）",beatHint:"节拍建议",applyBeat:"按节拍重设每场秒数",churchMode:"⛪ 教会婚礼模式（永不卖广告）",t6:"AI 助手（可选）",t6h:"没有 AI Key 也能用全部本机功能：范本旁白、逐场动画提示词一键复制去即梦／可灵／Runway 生成，再导入回来。有 Key 就可即场生成旁白文案。",aiNarration:"✍ 生成旁白文案",aiPrompts:"🎞 生成逐场 AI 动画提示词",exportPrompts:"导出提示词包",keyTitle:"AI Key 设置（预设 5 个、可加至 10 个，只存你的装置）",keyGuide:"建议次序：① 本地 Ollama／LM Studio（完全本机、不上传，需电脑硬件，模型约 2–8GB）② 免费额度不绑卡的云端 Key ③ 付费 Key（费用自付）。Key 只存你的装置，导出项目会自动剔除；额度用完会降级本机范本，不会弹付费升级。",t7:"预览与输出",t7h:"右边（手机在上面）即时预览。输出影片是 WebM 格式，宴会电脑和手机大多播到；如需 MP4，可用免费转档工具转换。",exportVideo:"🎬 输出影片 WebM",cancel:"取消",posterTitle:"海报／邀请图（PNG）",poster169:"封面 16:9",poster916:"手机 9:16",poster11:"方形 1:1",posterCard:"邀请卡 A6",moreExport:"其他导出",exportSrt:"字幕 SRT",exportStoryboard:"分镜表",exportProject:"项目 JSON",importProject:"导入项目",a11yTitle:"易用设置（长者／SEN）",optBig:"大字体",optContrast:"高对比",optMotion:"减少动画",readAloud:"🔊 朗读目前字幕",kbdPlay:"播放／暂停",kbdScene:"上一场／下一场",play:"▶ 播放预览",pause:"⏸ 暂停",tipTitle:"专业小贴士",foot1:"缘影工坊 WedFilm Studio v2.0.0 · 照片影片只在你的装置处理 · 素材搜索由 Openverse／Pixabay 提供（Made with Openverse）",foot2:"免费、无广告、任何人可用；开源 MIT。商标／域名／社交账号未查册。",scene:"场",caption:"字幕",narration:"旁白",seconds:"秒数",asset:"素材",transition:"转场",sfx:"音效",promptZh:"AI 提示词（中文）",promptEn:"AI Prompt (EN)",copy:"复制",none:"（无）",demoAsset:"示范素材",ownAsset:"自己上传",total:"全片约",sec:"秒",searching:"搜索中…",noResult:"找不到结果，试下换搜索词。",needKey:"这个来源需要免费 Key：在进阶模式填入，或改用 Openverse（免 Key）。",added:"已加入素材",setMusic:"设为背景音乐",addToScene:"加入目前场景",localGen:"本机范本生成（未用 AI Key）",aiGen:"AI 生成完成",aiFail:"AI 连线失败，已降级本机范本。",exporting:"输出影片中（实时录制，请勿切换分页）…",exportDone:"影片输出完成，已下载。",exportNo:"这个浏览器不支持 MediaRecorder，请用 Chrome／Edge，或先输出海报和分镜表。",saved:"已储存在你的装置",updateAvail:"有新版本可用，稍后更新也可以。",musicNone:"（未选音乐）",synthMusic:"内置合成音乐",comboTitle:"⚡ 一键预设组合（不用逐样选）",comboHint:"一按套用范本＋风格＋音乐节奏＋尺寸＋字幕样式，之后逐样改都可以。",batchExport:"📦 一键批量输出三尺寸",batchHint:"一次过出齐 16:9 大荧幕＋9:16 Reels＋1:1 方版海报 PNG。",ttsTitle:"🎙 Edge TTS 广东话旁白（免费免 Key）",stockMatch:"一键配空镜",kwLabel:"空镜关键词",subStyle:"字幕样式",beatCalc:b=>`每拍 ${(60/b).toFixed(2)} 秒；建议每场 8 拍 ≈ ${(480/b).toFixed(1)} 秒，慢歌可 12 拍。`},
+"en":{appName:"WedFilm Studio",modeSimple:"Simple",modeAdv:"Advanced",heroTitle:"From childhood to three lifetimes,<br>your wedding film, your story",heroSub:"Pick a story template, add photos and clips, score it with music and sound effects, and fill dream scenes with AI animation prompts. Photos never leave your device.",st1:"1 Story",st2:"2 Details",st3:"3 Scenes",st4:"4 Library",st5:"5 Style & Music",st6:"6 AI",st7:"7 Export",t1:"Choose a story template",t1h:"A professional wedding film tells a story — it is not a slideshow. Pick a template to auto-build scenes, then edit each one.",t2:"Couple details",groom:"Groom's name",bride:"Bride's name",wdate:"Wedding date",venue:"Venue",story:"Your story points (used by AI narration)",genScenes:"✨ Generate scenes from template",demo:"Try instantly with demo assets",privacyNote:"🔒 Photos, clips and music are read and edited only on your device — never uploaded.",t3:"Storyboard",t3h:"Edit title, caption, narration, duration and asset per scene. Simple mode: captions are enough. Advanced: transitions, SFX, AI prompts.",addScene:"＋ Add scene",t4:"Library: photos · video · music · SFX",t4h:"Upload your own media or search free stock libraries. Sources and licences are recorded and exported as a credits list.",upMedia:"⬆ Upload photos / video",upAudio:"⬆ Upload music / SFX",libImage:"🖼 Images",libVideo:"🎬 Video",libAudio:"🎵 Music",libSfx:"🔔 Sound FX",libQuery:"Search terms (English works best)",libSource:"Source",pixabayKey:"Pixabay free API key (stored on device only)",pexelsKey:"Pexels API key (if you have one; new keys paused)",libSearch:"🔍 Search library",myAssets:"My assets",licTitle:"Licence record centre",exportCredits:"Export credits / licences",t5:"Style & music",ratio:"Aspect ratio",music:"Background music",bpm:"Music BPM",beatHint:"Beat guide",applyBeat:"Reset scene lengths to beat",churchMode:"⛪ Church wedding mode (never any ads)",t6:"AI assistant (optional)",t6h:"Everything local works without an AI key: template narration and per-scene animation prompts to paste into Jimeng / Kling / Runway, then import the clips back. With a key, narration is generated live.",aiNarration:"✍ Generate narration",aiPrompts:"🎞 Generate AI animation prompts",exportPrompts:"Export prompt pack",keyTitle:"AI keys (5 default, up to 10, device only)",keyGuide:"Recommended order: ① Local Ollama / LM Studio (fully on-device, needs hardware, models ~2–8GB) ② Free-tier cloud keys with no card ③ Paid keys (your cost). Keys stay on your device and are stripped from exports; when quota runs out it falls back locally — no upsell pop-ups.",t7:"Preview & export",t7h:"Live preview on the right (top on phones). Video exports as WebM, playable on most venue PCs and phones; convert to MP4 with a free tool if needed.",exportVideo:"🎬 Export video (WebM)",cancel:"Cancel",posterTitle:"Poster / invitation image (PNG)",poster169:"Cover 16:9",poster916:"Phone 9:16",poster11:"Square 1:1",posterCard:"Invitation A6",moreExport:"More exports",exportSrt:"Subtitles SRT",exportStoryboard:"Storyboard",exportProject:"Project JSON",importProject:"Import project",a11yTitle:"Accessibility (seniors / SEN)",optBig:"Large text",optContrast:"High contrast",optMotion:"Reduce motion",readAloud:"🔊 Read current caption",kbdPlay:"Play / pause",kbdScene:"Previous / next scene",play:"▶ Play preview",pause:"⏸ Pause",tipTitle:"Pro tip",foot1:"WedFilm Studio v2.0.0 · Media stays on your device · Library search by Openverse / Pixabay (Made with Openverse)",foot2:"Free, ad-free, for everyone; open source (MIT). Trademark / domain / social handles not yet checked.",scene:"Scene",caption:"Caption",narration:"Narration",seconds:"Seconds",asset:"Asset",transition:"Transition",sfx:"Sound FX",promptZh:"AI prompt (Chinese)",promptEn:"AI Prompt (EN)",copy:"Copy",none:"(none)",demoAsset:"Demo asset",ownAsset:"Your upload",total:"Total ≈",sec:"s",searching:"Searching…",noResult:"No results — try other terms.",needKey:"This source needs a free key: add it in Advanced mode, or use Openverse (no key).",added:"Asset added",setMusic:"Set as music",addToScene:"Add to current scene",localGen:"Local template generation (no AI key used)",aiGen:"AI generation complete",aiFail:"AI connection failed — fell back to local templates.",exporting:"Exporting video (real-time recording, keep this tab open)…",exportDone:"Video exported and downloaded.",exportNo:"This browser lacks MediaRecorder — use Chrome/Edge, or export poster and storyboard first.",saved:"Saved on your device",updateAvail:"A new version is available — update whenever you like.",musicNone:"(no music)",synthMusic:"Built-in synth music",comboTitle:"⚡ One-tap preset combos",comboHint:"Apply template + style + music tempo + ratio + subtitle style in one tap; tweak anything after.",batchExport:"📦 Batch export 3 sizes",batchHint:"16:9 big screen + 9:16 Reels + 1:1 square posters in one go.",ttsTitle:"🎙 Edge TTS Cantonese narration (free, no key)",stockMatch:"Match B-roll",kwLabel:"B-roll keywords",subStyle:"Subtitle style",beatCalc:b=>`One beat = ${(60/b).toFixed(2)}s; try 8 beats per scene ≈ ${(480/b).toFixed(1)}s, or 12 for slow songs.`}};
 let lang=localStorage.getItem("wedfilm-lang")||"zh-Hant";
 const t=k=>I18N[lang][k]??I18N["zh-Hant"][k]??k;
 
@@ -457,7 +526,7 @@ const TIPS=["童年相唔使多，兩人各 3–4 張、由細到大排，已經
 
 /* ---------- state ---------- */
 let uid=1;
-const APP_VERSION="1.2.0";
+const APP_VERSION="2.0.0";
 const state={templateId:"childhood",styleId:"korean",ratio:"16:9",scenes:[],assets:[],musicId:"synth",libType:"image",church:false,combo:"",subStyle:{size:1,pos:"bottom",bg:true}};
 const style=()=>STYLES.find(s=>s.id===state.styleId)||STYLES[0];
 const tpl=()=>TEMPLATES.find(s=>s.id===state.templateId)||TEMPLATES[0];
@@ -1154,6 +1223,196 @@ if(e.key==="ArrowRight")seekScene(Math.min(state.scenes.length-1,curScene+1));
 if(e.key==="ArrowLeft")seekScene(Math.max(0,curScene-1))});
 ["groom","bride"].forEach(id=>$("#"+id).addEventListener("input",()=>drawFrame(playhead)));
 }
+/* ---------- v2 toolbox ---------- */
+const v2esc=esc;
+function v2Status(id,msg){const el=$(id);if(el)el.textContent=msg}
+/* 1 same-day edit */
+let sdeCount=0;
+async function sdeImport(files){const before=state.assets.length;await handleFiles(files);
+ sdeCount=state.assets.length-before;
+ v2Status("#sdeStatus",`已匯入 ${sdeCount} 個當日素材，撳「② 自動排片」。`)}
+function sdeAuto(){state.templateId="sameday";renderTemplates();genScenes();
+ const media=state.assets.filter(a=>(a.kind==="image"||a.kind==="video")&&!a.demo);
+ const pool=media.length?media:state.assets.filter(a=>a.kind==="image"||a.kind==="video");
+ if(pool.length)state.scenes.forEach((s,i)=>{s.assetId=pool[Math.min(i,pool.length-1)].id;s.seconds=4});
+ renderScenes();seekScene(0);runQC();
+ v2Status("#sdeStatus",`快剪排好：${state.scenes.length} 場、約 ${fmt(totalSec())}，用 ${pool.length} 個素材。撳「③ 預覽播放」檢查，滿意就輸出。`);
+ toast("即日快剪排好 ✓")}
+/* 2 guest blessings (local prototype) */
+const blessKey="wedfilm-blessings";
+const getBless=()=>JSON.parse(localStorage.getItem(blessKey)||"[]");
+function renderBless(){const list=getBless();const el=$("#blessList");if(!el)return;
+ el.innerHTML=list.length?list.map((b,i)=>`<div>💌 <b>${v2esc(b.name)}</b>：${v2esc(b.msg)} <button class="iconbtn" data-bless-del="${i}" aria-label="delete">🗑</button></div>`).join(""):"未有祝福。";
+ el.querySelectorAll("[data-bless-del]").forEach(btn=>btn.onclick=()=>{const l=getBless();l.splice(+btn.dataset.blessDel,1);localStorage.setItem(blessKey,JSON.stringify(l));renderBless()})}
+function blessAdd(){const name=$("#blessName").value.trim(),msg=$("#blessMsg").value.trim();
+ if(!name||!msg){toast("填埋名字同祝福先");return}
+ const l=getBless();l.push({name,msg,at:new Date().toISOString()});localStorage.setItem(blessKey,JSON.stringify(l));
+ $("#blessName").value="";$("#blessMsg").value="";renderBless();toast("祝福已加入（只存本機）✓")}
+function blessToScenes(){const l=getBless();if(!l.length){toast("未有祝福");return}
+ const insertAt=Math.max(0,state.scenes.length-1);
+ const scenes=l.map(b=>({id:"s"+(uid++),title:"賓客祝福・"+b.name,caption:b.msg+" — "+b.name,
+  narration:b.name+" 祝福："+b.msg,seconds:4,transition:"fade",
+  assetId:state.scenes[insertAt]?.assetId||"",assetHint:"祝福卡／賓客合照",musicMood:"溫暖",sfx:"applause",
+  promptZh:"賓客祝福卡，暖光，花瓣",promptEn:"",sourceType:"photo"}));
+ state.scenes.splice(insertAt,0,...scenes);renderScenes();runQC();
+ toast(`已加入 ${scenes.length} 場祝福分鏡 ✓`)}
+function blessExport(){const l=getBless();
+ dlText("wedfilm-blessings-qr-design.txt",
+ "賓客祝福清單（本機原型）\n"+"=".repeat(30)+"\n"+
+ (l.map(b=>`- ${b.name}：${b.msg}`).join("\n")||"（未有祝福）")+
+ "\n\nQR 收集設計說明（未開通）\n"+"-".repeat(30)+
+ "\n1. 公開 QR 收集需要公開後端部署，必須經 Kenny 批准先可開通。"+
+ "\n2. 私隱同意設計：收集前明示用途（只用於婚禮影片）、保存期限、刪除方法；小朋友相片要家長同意。"+
+ "\n3. 審核機制：祝福先入待審清單，新人批准先入片；唔自動公開。"+
+ "\n4. 技術建議：GitHub Pages 前端＋受控後端（或表單服務），傳輸加密，活動後刪除原始資料。"+
+ "\n5. 本機原型而家做到：文字祝福匯入、相片匯入、加入分鏡、匯出清單。")}
+/* 3 old photo restore + character lock */
+function renderRestoreSel(){const sel=$("#restoreSel");if(!sel)return;
+ const imgs=state.assets.filter(a=>a.kind==="image");
+ sel.innerHTML=imgs.map(a=>`<option value="${a.id}">${v2esc(a.name)}</option>`).join("")||'<option value="">（先上載相片）</option>'}
+function restoreDraw(){const sel=$("#restoreSel");const a=state.assets.find(x=>x.id===sel.value);
+ const c=$("#restoreCanvas"),x=c.getContext("2d");
+ if(!a){toast("先上載相片");return}
+ const im=new Image();im.crossOrigin="anonymous";
+ im.onload=()=>{x.filter="contrast(1.12) saturate(1.25) brightness(1.04) sepia(0.12)";
+  const s=Math.max(c.width/im.naturalWidth,c.height/im.naturalHeight);
+  x.drawImage(im,(c.width-im.naturalWidth*s)/2,(c.height-im.naturalHeight*s)/2,im.naturalWidth*s,im.naturalHeight*s);
+  x.filter="none";toast("修復預覽完成（褪色校正＋對比＋暖色還原）")};
+ im.onerror=()=>toast("相片載入失敗");
+ im.src=a.url}
+function lockEras(){const g=$("#groom").value||"新郎",b=$("#bride").value||"新娘";
+ $("#groomLook").value=`${g}：同一面孔三世不變；古代書生青衫、民國西裝油頭、現代深藍西裝`;
+ $("#brideLook").value=`${b}：同一面孔三世不變；古代小姐襦裙油紙傘、民國旗袍波浪髮、現代白婚紗`;
+ v2Status("#lockStatus","三世造型鎖定已填入 AI 助手區，匯出交接包會自動帶埋。");toast("角色鎖定套用 ✓")}
+function lockSheet(){dlText("wedfilm-character-lock.txt",
+ `三生三世角色一致性設定表\n${"=".repeat(30)}\n新郎：${$("#groomLook").value||"（未填）"}\n新娘：${$("#brideLook").value||"（未填）"}\n\n`+
+ "逐世檢查清單：\n□ 三世同一面孔（用首幀參考圖＋造型鎖定文字）\n□ 服裝跟年代（古代／民國／現代）\n□ 生成平台開角色一致性／面孔參考功能\n□ 先出低清樣片核對面孔，先至出高清\n□ AI 片段標明來源平台入鳴謝清單\n")}
+/* 4 travel map (local simplified route, no map tiles) */
+function mapStops(){return $("#mapStops").value.split(/[、,，]/).map(s=>s.trim()).filter(Boolean).slice(0,8)}
+function mapPoints(W,H,n){const pts=[];for(let i=0;i<n;i++){const t=n===1?0.5:i/(n-1);
+ pts.push([W*0.1+W*0.8*t, H*0.62-Math.sin(t*Math.PI)*H*0.34+(i%2?H*0.05:-H*0.03)])}return pts}
+function mapDraw(progress=1){const c=$("#mapCanvas"),x=c.getContext("2d"),W=c.width,H=c.height;
+ const stops=mapStops();if(stops.length<2){toast("至少入兩個地點");return}
+ const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,"#e8f4ec");g.addColorStop(1,"#fdeef2");
+ x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.strokeStyle="rgba(90,140,110,.25)";x.lineWidth=2;
+ for(let i=1;i<6;i++){x.beginPath();x.moveTo(W*i/6,0);x.lineTo(W*i/6,H);x.stroke();
+  x.beginPath();x.moveTo(0,H*i/6);x.lineTo(W,H*i/6);x.stroke()}
+ const pts=mapPoints(W,H,stops.length);
+ x.strokeStyle="#c2506b";x.lineWidth=6;x.setLineDash([16,12]);x.beginPath();
+ pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();x.setLineDash([]);
+ const total=pts.length-1,pos=Math.min(total,progress*total),seg=Math.floor(pos),frac=pos-seg;
+ const a=pts[seg],b=pts[Math.min(seg+1,total)];
+ const px=a[0]+(b[0]-a[0])*frac,py=a[1]+(b[1]-a[1])*frac;
+ x.font="52px sans-serif";x.fillText("✈️",px-26,py-30);
+ pts.forEach((p,i)=>{x.fillStyle="#fff";x.strokeStyle="#c2506b";x.lineWidth=5;
+  x.beginPath();x.arc(p[0],p[1],17,0,7);x.fill();x.stroke();
+  x.fillStyle="#7a2e42";x.font="bold 40px 'PingFang HK',sans-serif";x.textAlign="center";
+  x.fillText(stops[i],p[0],p[1]+66);x.textAlign="left"});
+ x.fillStyle="#7a2e42";x.font="bold 46px 'PingFang HK',sans-serif";
+ x.fillText(`${$("#groom").value} & ${$("#bride").value} 旅拍路線`,48,72)}
+let mapAnim=null;
+function mapPlay(){cancelAnimationFrame(mapAnim);const t0=performance.now();
+ const step=now=>{const p=Math.min(1,(now-t0)/4000);mapDraw(p);
+  if(p<1&&!document.body.classList.contains("reduce-motion"))mapAnim=requestAnimationFrame(step)};
+ mapAnim=requestAnimationFrame(step)}
+function mapToScene(){mapDraw(1);const url=$("#mapCanvas").toDataURL("image/png");
+ const a=addAsset({kind:"image",name:"旅拍路線圖（本機繪製）",url,source:"本機繪製",license:"自己素材",attribution:""});
+ state.scenes.unshift({id:"s"+(uid++),title:"旅拍路線",caption:mapStops().join(" → "),
+  narration:"我哋嘅旅程，由呢度開始。",seconds:6,transition:"fade",assetId:a.id,
+  assetHint:"路線圖動畫",musicMood:"輕快",sfx:"plane",promptZh:"地圖路線動畫，飛機沿虛線飛行",promptEn:"",sourceType:"photo"});
+ renderScenes();seekScene(0);toast("路線圖已加入分鏡開場 ✓")}
+/* 5 anniversary sequel / time capsule */
+const ANNI={1:"紙婚",5:"木婚",10:"錫婚",25:"銀婚",50:"金婚"};
+function anniGen(){const y=+$("#anniYear").value,g=$("#groom").value,b=$("#bride").value;
+ const scenes=[
+  {title:`${y} 週年・${ANNI[y]}`,caption:`${g} 同 ${b}，結婚 ${y} 年喇`,narration:`話咁快就 ${y} 年。`,assetHint:"週年合照"},
+  {title:"呢幾年嘅我們",caption:"一齊經歷嘅大小事，都係禮物",narration:"開心嘅、辛苦嘅，都一齊捱過。",assetHint:"生活相蒙太奇"},
+  {title:"多謝你",caption:"多謝你一直喺身邊",narration:"多謝你，揀咗我，仲一直揀我。",assetHint:"擁抱／牽手特寫"},
+  {title:"下一章",caption:"往後嘅日子，繼續多多指教",narration:"下一個十年，繼續一齊行。",assetHint:"夕陽合照"}]
+  .map(s=>({id:"s"+(uid++),...s,seconds:6,transition:"fade",
+   assetId:state.assets.find(a=>a.kind==="image")?.id||"",musicMood:"溫暖鋼琴",sfx:"bell",
+   promptZh:"週年紀念溫暖畫面，暖光",promptEn:"",sourceType:"photo"}));
+ state.scenes.push(...scenes);renderScenes();runQC();
+ v2Status("#anniStatus",`已加入 ${y} 週年（${ANNI[y]}）續集 ${scenes.length} 場到分鏡尾。`);toast("週年續集生成 ✓")}
+function capsuleExport(){const y=+$("#anniYear").value;
+ const open=new Date();open.setFullYear(open.getFullYear()+y);
+ dlText("wedfilm-time-capsule.json",JSON.stringify({
+  app:"WedFilm Studio 時光膠囊",sealedAt:new Date().toISOString(),openAfter:open.toISOString(),
+  anniversaryYears:y,groom:$("#groom").value,bride:$("#bride").value,
+  weddingDate:$("#wdate").value,venue:$("#venue").value,story:$("#story").value,
+  scenes:state.scenes.map(s=>({title:s.title,caption:s.caption,narration:s.narration})),
+  blessings:getBless(),note:"到週年先開封；AI Key 已剔除，素材原檔請另行備份。"},null,2),"application/json");
+ v2Status("#anniStatus",`時光膠囊已封存匯出，建議 ${open.getFullYear()} 年週年先開。`)}
+/* 6 pro multi-client (local only) */
+const clientKey="wedfilm-clients";
+const getClients=()=>JSON.parse(localStorage.getItem(clientKey)||"{}");
+function renderClients(){const sel=$("#clientSel");if(!sel)return;const cs=getClients();
+ sel.innerHTML=Object.keys(cs).map(n=>`<option>${v2esc(n)}</option>`).join("")||'<option value="">（未有客戶）</option>'}
+function clientSave(){const name=$("#clientName").value.trim()||`${$("#groom").value} & ${$("#bride").value}`;
+ const cs=getClients();cs[name]={savedAt:new Date().toISOString(),templateId:state.templateId,
+  styleId:state.styleId,ratio:state.ratio,groom:$("#groom").value,bride:$("#bride").value,
+  date:$("#wdate").value,venue:$("#venue").value,story:$("#story").value,
+  scenes:state.scenes.map(({assetId,...rest})=>rest)};
+ localStorage.setItem(clientKey,JSON.stringify(cs));renderClients();$("#clientSel").value=name;
+ v2Status("#clientStatus",`已儲存客戶「${name}」（${state.scenes.length} 場分鏡，只存本機，Key 已剔除）。`)}
+function clientLoad(){const name=$("#clientSel").value;const c=getClients()[name];
+ if(!c){toast("未揀客戶");return}
+ state.templateId=c.templateId;state.styleId=c.styleId;state.ratio=c.ratio;
+ $("#groom").value=c.groom;$("#bride").value=c.bride;$("#wdate").value=c.date||"";
+ $("#venue").value=c.venue||"";$("#story").value=c.story||"";$("#ratio").value=c.ratio;
+ state.scenes=(c.scenes||[]).map(s=>({id:"s"+(uid++),assetId:state.assets.find(a=>a.kind==="image")?.id||"",...s}));
+ renderTemplates();renderStyles();renderScenes();setRatio();seekScene(0);
+ v2Status("#clientStatus",`已載入客戶「${name}」，素材要重新匯入對位。`);toast("客戶專案載入 ✓")}
+function clientDel(){const name=$("#clientSel").value;const cs=getClients();
+ if(!cs[name])return;delete cs[name];localStorage.setItem(clientKey,JSON.stringify(cs));
+ renderClients();v2Status("#clientStatus",`已刪除客戶「${name}」本機快照。`)}
+/* 7 audio description */
+function adLine(s,i){return `第 ${i+1} 場「${s.title}」：畫面係${s.assetHint||"新人畫面"}。字幕顯示「${s.caption}」。${s.narration?"旁白講："+s.narration:""}`}
+function adGen(){$("#adText").value=state.scenes.map(adLine).join("\n");
+ toast("口述影像稿生成 ✓（可直接修改）")}
+function adExport(){if(!$("#adText").value.trim())adGen();
+ let acc=0;const srt=state.scenes.map((s,i)=>{const a=acc;acc+=+s.seconds||6;
+  return `${i+1}\n${srtTime(a)} --> ${srtTime(acc)}\n[畫面描述] ${adLine(s,i)}\n`}).join("\n");
+ dlText("wedfilm-audio-description.txt","口述影像稿（畫面描述軌）\n"+"=".repeat(30)+"\n"+$("#adText").value+
+  "\n\n用法：錄製描述旁白，喺原片旁白停頓位讀出；或即場用朗讀功能。");
+ dlText("wedfilm-audio-description.srt",srt)}
+function adRead(){const s=state.scenes[curScene];if(!s||!window.speechSynthesis)return;
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(adLine(s,curScene));
+ const v=speechSynthesis.getVoices().find(v=>/yue|zh-HK|Cantonese/i.test(v.lang+v.name));
+ if(v)u.voice=v;u.lang=v?.lang||"zh-HK";u.rate=.92;speechSynthesis.speak(u)}
+/* wire up */
+document.addEventListener("DOMContentLoaded",()=>{
+ $("#sdeFiles").onchange=e=>sdeImport(e.target.files);
+ $("#sdeAuto").onclick=sdeAuto;
+ $("#sdePlay").onclick=()=>{seekScene(0);play()};
+ $("#sdeExport").onclick=()=>exportVideo();
+ $("#blessAdd").onclick=blessAdd;
+ $("#blessPhoto").onchange=e=>handleFiles(e.target.files);
+ $("#blessToScenes").onclick=blessToScenes;
+ $("#blessExport").onclick=blessExport;renderBless();
+ renderRestoreSel();
+ $("#restoreBtn").onclick=restoreDraw;
+ $("#restoreDl").onclick=()=>{$("#restoreCanvas").toBlob(b=>download("wedfilm-restored-photo.png",b),"image/png")};
+ $("#restorePrompt").onclick=()=>dlText("wedfilm-photo-restore-prompt.txt",
+  "舊相修復／上色 AI 提示詞\n"+"=".repeat(30)+"\n中文：修復呢張舊婚禮相片，去除摺痕同污漬、校正褪色、提升清晰度，保持人物面孔同服裝原貌唔好變樣；如黑白相，自然上色，膚色同年代服裝顏色要合理。\nEnglish: Restore this old wedding photo: remove creases and stains, correct fading, enhance clarity, keep faces and outfits unchanged; if black-and-white, colorize naturally with period-accurate colors.\n\n注意：上載舊相去 AI 平台前，考慮私隱同平台條款；修復版標明 AI 輔助。");
+ $("#lockEras").onclick=lockEras;$("#lockSheet").onclick=lockSheet;
+ $("#mapDraw").onclick=()=>mapDraw(1);$("#mapPlay").onclick=mapPlay;
+ $("#mapToScene").onclick=mapToScene;
+ $("#mapDl").onclick=()=>{mapDraw(1);$("#mapCanvas").toBlob(b=>download("wedfilm-travel-map.png",b),"image/png")};
+ mapDraw(1);
+ $("#anniGen").onclick=anniGen;$("#capsuleExport").onclick=capsuleExport;
+ renderClients();
+ $("#clientSave").onclick=clientSave;$("#clientLoad").onclick=clientLoad;
+ $("#clientDel").onclick=clientDel;
+ $("#clientExport").onclick=()=>{const cs=getClients();
+  dlText("wedfilm-clients.txt","客戶清單（本機）\n"+"=".repeat(30)+"\n"+
+   Object.entries(cs).map(([n,c])=>`- ${n}｜${c.groom} & ${c.bride}｜婚期 ${c.date||"未定"}｜${c.scenes?.length||0} 場｜儲存於 ${c.savedAt}`).join("\n"))};
+ $("#adGen").onclick=adGen;$("#adExport").onclick=adExport;$("#adRead").onclick=adRead;
+ const obs=new MutationObserver(()=>renderRestoreSel());
+ const grid=$("#assetGrid");if(grid)obs.observe(grid,{childList:true});
+});
+
 document.addEventListener("DOMContentLoaded",init);
 </script>
 </body>
