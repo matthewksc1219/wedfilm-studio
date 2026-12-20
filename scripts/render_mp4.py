@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""專業交付版渲染：將緣影工坊輸出嘅 WebM（預覽版）轉成 MP4 H.264+AAC，
+"""專業交付版渲染：將囍影製作輸出嘅 WebM（預覽版）轉成 MP4 H.264+AAC，
 1920x1080、loudnorm 目標 -14 LUFS、faststart，適合婚宴大螢幕播放。
 用法: python3 render_mp4.py input.webm output.mp4 [--4k]
 需要系統安裝 ffmpeg。WebCodecs 直出 MP4 需額外 muxer 同瀏覽器支援不一，

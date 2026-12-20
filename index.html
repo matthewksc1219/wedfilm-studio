@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>緣影工坊 WedFilm Studio — AI 婚禮影片製作</title>
+<title>囍影製作 JoyWed Studio — AI 婚禮影片製作</title>
 <meta name="description" content="由童年成長、三生三世到婚禮當日：故事範本、素材庫、AI 動畫提示詞、音樂音效，輸出影片與海報。相片只喺你裝置處理。">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="緣影工坊">
+<meta name="apple-mobile-web-app-title" content="囍影製作">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <meta name="theme-color" content="#c2516b">
 <style>
@@ -111,11 +111,36 @@ footer{max-width:1280px;margin:auto;padding:10px 16px 50px;color:var(--muted);fo
 .switch input{width:24px;height:24px;accent-color:var(--rose);flex:none}
 .styleSw{display:flex;gap:10px;align-items:center}
 .sw{width:44px;height:44px;border-radius:12px;flex:none;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line)}
+
+/* v2.1 guest blessing QR */
+.qrWrap{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;margin-top:12px}
+.qrWrap canvas{background:#fff;border-radius:14px;border:1px solid var(--line);max-width:100%;height:auto}
+.qrLink{word-break:break-all;font-size:.92em;background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:10px 12px}
+#guestMode{display:none;max-width:640px;margin:18px auto;padding:0 16px 60px}
+body.guest #guestMode{display:block}
+body.guest .wrap,body.guest footer{display:none}
+.guestCard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 22px;box-shadow:0 14px 40px rgba(0,0,0,.10)}
+.guestCard h1{font-size:1.9em;line-height:1.3;margin:.2em 0}
+.guestCard label{font-size:1.15em;font-weight:700}
+.guestCard input[type=text],.guestCard textarea,.guestCard select{font-size:1.25em;padding:16px;border-radius:14px;width:100%;box-sizing:border-box}
+.guestCard .btn{min-height:58px;font-size:1.15em;width:100%;margin-top:12px}
+.guestCard .consent{display:flex;gap:12px;align-items:flex-start;font-size:1.05em;line-height:1.55;margin-top:16px;cursor:pointer}
+.guestCard .consent input{width:30px;height:30px;flex:none;accent-color:var(--rose)}
+.guestCard .privacy{font-size:1em;line-height:1.65;color:var(--muted)}
+.guestCard .count{text-align:right;color:var(--muted)}
+#guestResult{margin-top:18px}
+#guestResult textarea{font-size:1em}
+.cardStyle-rose{background:linear-gradient(160deg,#fff5f7,#ffe3ea)}
+.cardStyle-gold{background:linear-gradient(160deg,#fffaf0,#f7e7c3)}
+.cardStyle-church{background:linear-gradient(160deg,#f4f8ff,#e2ecfb)}
+.cardStyle-forest{background:linear-gradient(160deg,#f2faf3,#dcefe0)}
+body:not(.contrast) .guestCard{color:var(--ink)}
+@media(prefers-color-scheme:dark){body:not(.contrast) .guestCard input,body:not(.contrast) .guestCard textarea,body:not(.contrast) .guestCard select{background:#3a2a31;color:var(--ink)}}
 </style>
 </head>
 <body>
 <header><div class="bar">
-  <div class="logo"><img src="icons/icon.svg" alt=""><div><span data-i18n="appName">緣影工坊</span><small>WedFilm Studio v2.0.0</small></div></div>
+  <div class="logo"><img src="icons/icon.svg" alt=""><div><span data-i18n="appName">囍影製作</span><small>JoyWed Studio v2.1.0</small></div></div>
   <div class="seg" role="group" aria-label="mode">
     <button id="modeSimple" aria-pressed="true" data-i18n="modeSimple">一般模式</button>
     <button id="modeAdv" aria-pressed="false" data-i18n="modeAdv">進階模式</button>
@@ -124,6 +149,39 @@ footer{max-width:1280px;margin:auto;padding:10px 16px 50px;color:var(--muted);fo
     <option value="zh-Hant">繁體中文</option><option value="zh-Hans">简体中文</option><option value="en">English</option>
   </select>
 </div></header>
+
+
+<section id="guestMode" aria-label="賓客祝福 Guest blessing">
+ <div class="guestCard cardStyle-rose" id="guestCard">
+  <div style="font-size:2.4em" aria-hidden="true">💌</div>
+  <h1 id="guestTitle">送上你嘅祝福</h1>
+  <p class="privacy" id="guestSub">Send your blessing to the couple</p>
+  <label for="guestName">你嘅稱呼 Your name</label>
+  <input type="text" id="guestName" maxlength="30" autocomplete="name" placeholder="例如：阿 May／表姐">
+  <label for="guestMsg" style="margin-top:16px;display:block">祝福說話 Your blessing</label>
+  <textarea id="guestMsg" rows="4" maxlength="200" placeholder="例如：白頭到老，永結同心！"></textarea>
+  <div class="count"><span id="guestCount">0</span> / 200</div>
+  <label for="guestStyle" style="margin-top:8px;display:block">祝福卡風格 Card style</label>
+  <select id="guestStyle">
+   <option value="rose">🌸 玫瑰粉 Rose</option>
+   <option value="gold">✨ 奢華金 Gold</option>
+   <option value="church">⛪ 教堂藍 Church blue</option>
+   <option value="forest">🌿 森系綠 Forest</option>
+  </select>
+  <label class="consent"><input type="checkbox" id="guestConsent">
+   <span>我同意新人喺婚禮影片同現場播放使用我嘅稱呼同祝福文字。I agree the couple may use my name and blessing in their wedding film and venue playback.</span></label>
+  <p class="privacy" id="guestPrivacy">私隱說明：呢個程式冇自己嘅伺服器，唔會自動收集你嘅資料。撳「送出祝福」後，你可以經 WhatsApp／分享將祝福傳返俾新人，或者下載祝福卡；只有新人預先設定咗自己嘅收集端點時，先會直接傳送去新人指定嘅位置。請唔好填電話、地址等敏感資料。</p>
+  <button class="btn" id="guestSubmit">💌 送出祝福 Send blessing</button>
+  <div id="guestResult" hidden>
+   <p class="privacy" id="guestDone"></p>
+   <label for="guestCode">祝福碼（傳返俾新人匯入）Blessing code</label>
+   <textarea id="guestCode" rows="3" readonly></textarea>
+   <button class="btn" id="guestShare">📲 經 WhatsApp／分享傳俾新人</button>
+   <button class="btn ghost" id="guestCardDl">⬇ 下載祝福卡 PNG</button>
+   <button class="btn soft" id="guestCopy">複製祝福碼</button>
+  </div>
+ </div>
+</section>
 
 <div class="wrap">
   <div class="hero">
@@ -352,14 +410,39 @@ footer{max-width:1280px;margin:auto;padding:10px 16px 50px;color:var(--muted);fo
 <button class="btn soft" id="sdeExport" style="font-size:1.1em;padding:16px 22px">輸出影片</button></div>
 <p class="hint" id="sdeStatus">未匯入當日素材。</p></details>
 
-<details><summary>💌 賓客祝福收集（本機原型）</summary>
-<p class="hint">本機版：賓客祝福文字／相片由你匯入，加入影片謝幕前。⚠ 公開 QR 收集需要公開後端部署＋私隱同意設計，必須經 Kenny 批准先可開通——本版唔會開任何公開收集，QR 只係設計說明。</p>
-<div class="two"><div><label>賓客名字</label><input type="text" id="blessName" placeholder="例如：阿 May"></div>
-<div><label>祝福說話</label><input type="text" id="blessMsg" placeholder="例如：白頭到老，永結同心！"></div></div>
-<div class="row"><button class="btn soft small" id="blessAdd">＋ 加入祝福</button>
+<details open><summary>💌 賓客祝福 QR code（掃碼送祝福）</summary>
+<p class="hint">新人三步：① 填好上面新人名字同婚禮日期 ② 生成 QR，下載座枱卡放喺宴會枱面 ③ 賓客掃碼寫祝福，經 WhatsApp／分享傳返俾你，貼入下面匯入，一鍵加入分鏡。誠實架構：本程式冇自己後端，唔會自動收集；想自動收集可設定你自己嘅端點（見下）。QR 喺你部裝置即時生成，唔經任何外部 QR 服務。</p>
+<div class="qrWrap">
+ <canvas id="blessQrCanvas" width="264" height="264" aria-label="賓客祝福 QR code"></canvas>
+ <div style="flex:1;min-width:240px">
+  <div class="qrLink" id="blessQrLink">撳「生成祝福 QR」即刻出碼。</div>
+  <div class="row">
+   <button class="btn small" id="blessQrGen">生成祝福 QR</button>
+   <button class="btn soft small" id="blessTableCard">⬇ 下載 QR 座枱卡 PNG（可列印）</button>
+   <button class="btn ghost small" id="blessQrCopy">複製祝福連結</button>
+  </div>
+  <p class="hint">QR 只帶新人名字同婚禮日期，唔帶電話、地址等私人資料。</p>
+ </div>
+</div>
+<details><summary>⚙ 自動收集端點（可選，自己嘅 Google Apps Script／Formspree）</summary>
+<p class="hint">設定後，賓客掃碼送出時會直接 POST 去你指定嘅 https 端點（例如你自己嘅 Google Apps Script 網頁應用程式或 Formspree 表單），資料去你自己帳戶，唔經我哋。端點只存你部裝置；放入 QR 後，掃碼嘅人都睇得到端點網址，所以端點唔好放任何密碼／密鑰，並建議喺你嘅服務設定限流同審核。未設定就用 WhatsApp／分享傳回，一樣得。</p>
+<label>收集端點 URL（https）</label>
+<input type="url" id="blessEndpoint" placeholder="https://script.google.com/macros/s/…/exec 或 https://formspree.io/f/…">
+<label class="switch"><input type="checkbox" id="blessEpInQr" checked> 將收集端點放入 QR（賓客先可以直接傳送）</label>
+<label class="switch"><input type="checkbox" id="blessEpExport"> 匯出專案 JSON 時包含收集端點（預設剔除）</label>
+<div class="row"><button class="btn soft small" id="blessEpSave">儲存端點設定</button>
+<button class="btn ghost small" id="blessEpClear">清除端點</button></div>
+<p class="hint" id="blessEpStatus"></p></details>
+<h3>匯入賓客祝福</h3>
+<p class="hint">貼上賓客傳返嘅祝福碼、分享文字或者連結，一撳匯入清單；之後「將祝福加入分鏡」入謝幕前。</p>
+<textarea id="blessImport" rows="3" placeholder="貼上祝福碼 WFB1.… 或者成段分享文字"></textarea>
+<div class="row"><button class="btn soft small" id="blessImportBtn">匯入祝福碼</button></div>
+<div class="two"><div><label>賓客名字</label><input type="text" id="blessName" maxlength="30" placeholder="例如：阿 May"></div>
+<div><label>祝福說話</label><input type="text" id="blessMsg" maxlength="200" placeholder="例如：白頭到老，永結同心！"></div></div>
+<div class="row"><button class="btn soft small" id="blessAdd">＋ 手動加入祝福</button>
 <label class="btn soft small" style="margin:0">匯入祝福相片<input type="file" id="blessPhoto" accept="image/*" multiple hidden></label>
 <button class="btn soft small" id="blessToScenes">將祝福加入分鏡</button>
-<button class="btn soft small" id="blessExport">匯出祝福清單＋QR 設計說明</button></div>
+<button class="btn soft small" id="blessExport">匯出祝福清單</button></div>
 <div id="blessList" class="hint"></div></details>
 
 <details><summary>🖼 舊相修復／上色引導＋三生三世角色鎖定</summary>
@@ -428,11 +511,2339 @@ footer{max-width:1280px;margin:auto;padding:10px 16px 50px;color:var(--muted);fo
   </div>
 </div>
 <footer>
-  <span data-i18n="foot1">緣影工坊 WedFilm Studio v2.0.0 · 相片影片只喺你裝置處理 · 素材搜尋由 Openverse／Pixabay 提供（Made with Openverse）</span><br>
+  <span data-i18n="foot1">囍影製作 JoyWed Studio v2.1.0 · 相片影片只喺你裝置處理 · 素材搜尋由 Openverse／Pixabay 提供（Made with Openverse）</span><br>
   <span>WebApp 版：用 Safari／Chrome 開啟後「加入主畫面」即可安裝（首次開啟需要網絡，之後離線可用；免登入，相片同 Key 只存裝置）。iPad Safari 限制：WebM 輸出支援視版本而定、背景渲染會暫停、大檔案受儲存配額限制——iPad 適合編輯預覽同分享版輸出，專業 MP4 用桌面 FFmpeg 伴侶渲染。</span><br><span data-i18n="foot2">名稱為工作名，商標／域名／社交帳號未查冊，公開採用前需查核。</span>
 </footer>
 <div class="toast" id="toast" hidden></div>
 <audio id="musicEl" loop preload="auto"></audio>
+<script>
+/* QR Code Generator for JavaScript — Copyright (c) Kazuhiko Arase, MIT License. Embedded locally so QR codes are generated on-device; no external QR service is contacted. */
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(col * cellSize, row * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript UTF8 Support (optional)
+//
+// Copyright (c) 2011 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+!function(qrcode) {
+
+  //---------------------------------------------------------------------
+  // overwrite qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+
+}(qrcode);
+
+</script>
 <script>
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -440,9 +2851,9 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 
 /* ---------- i18n ---------- */
 const I18N={
-"zh-Hant":{appName:"緣影工坊",modeSimple:"一般模式",modeAdv:"進階模式",heroTitle:"由小時候，到三生三世，<br>拍成屬於你哋嘅婚禮電影",heroSub:"揀故事範本、加相片影片、配音樂音效，再用 AI 動畫提示詞補齊夢幻場面。所有相片只喺你部裝置處理，唔會上傳。",st1:"1 揀故事",st2:"2 填資料",st3:"3 分鏡",st4:"4 素材庫",st5:"5 風格音樂",st6:"6 AI 助手",st7:"7 輸出",t1:"揀一個故事範本",t1h:"專業婚禮片唔係相片輪播，係講故事。揀範本後自動生成分鏡，之後逐場改都得。",t2:"新人資料",groom:"新郎名字",bride:"新娘名字",wdate:"婚禮日期",venue:"場地",story:"你哋嘅故事要點（AI 寫旁白會用）",genScenes:"✨ 按範本生成分鏡劇本",demo:"用示範素材即刻試播",privacyNote:"🔒 相片、影片、音樂只喺你部裝置讀取同剪接，唔會上傳去任何伺服器。",t3:"分鏡劇本",t3h:"每場改標題、字幕、旁白、秒數同素材。一般模式改字幕就夠；進階模式可調轉場、音效同 AI 提示詞。",addScene:"＋ 加一場",t4:"素材庫：相片・影片・音樂・音效",t4h:"可以上載自己嘅素材，或者去免費素材庫搜尋。程式會幫你記錄每個素材嘅來源同授權，輸出時一併匯出鳴謝清單。",upMedia:"⬆ 上載相片／影片",upAudio:"⬆ 上載音樂／音效",libImage:"🖼 圖片庫",libVideo:"🎬 影片庫",libAudio:"🎵 音樂庫",libSfx:"🔔 音效庫",libQuery:"搜尋詞（英文結果較多）",libSource:"素材來源",pixabayKey:"Pixabay 免費 API Key（只存你部裝置）",pexelsKey:"Pexels API Key（如你已有；新申請暫停中）",libSearch:"🔍 搜尋素材",myAssets:"我嘅素材",licTitle:"授權紀錄中心",exportCredits:"匯出鳴謝／授權清單",t5:"風格與音樂",ratio:"畫面比例",music:"背景音樂",bpm:"音樂 BPM（節拍）",beatHint:"節拍建議",applyBeat:"按節拍重設每場秒數",churchMode:"⛪ 教會婚禮模式（永不賣廣告）",t6:"AI 助手（可選）",t6h:"冇 AI Key 都用到全部本機功能：範本旁白、逐場動畫提示詞一鍵複製去即夢／可靈／Runway 生成，再匯入返嚟。有 Key 就可即場生成旁白文案。",aiNarration:"✍ 生成旁白文案",aiPrompts:"🎞 生成逐場 AI 動畫提示詞",exportPrompts:"匯出提示詞包",keyTitle:"AI Key 設定（預設 5 個、可加至 10 個，只存你部裝置）",keyGuide:"建議次序：① 本地 Ollama／LM Studio（完全本機、唔上傳，需電腦硬件，模型約 2–8GB）② 免費額度唔綁卡嘅雲端 Key ③ 付費 Key（費用自付）。Key 只存你部裝置，匯出專案會自動剔除；額度用完會降級本機範本，唔會彈付費升級。",t7:"預覽與輸出",t7h:"右邊（手機喺上面）即時預覽。輸出影片係 WebM 格式，宴會電腦同手機大多播到；如需 MP4，可用免費轉檔工具轉換。",exportVideo:"🎬 輸出影片 WebM",cancel:"取消",posterTitle:"海報／邀請圖（PNG）",poster169:"封面 16:9",poster916:"手機 9:16",poster11:"方形 1:1",posterCard:"邀請卡 A6",moreExport:"其他匯出",exportSrt:"字幕 SRT",exportStoryboard:"分鏡表",exportProject:"專案 JSON",importProject:"匯入專案",a11yTitle:"易用設定（長者／SEN）",optBig:"大字體",optContrast:"高對比",optMotion:"減少動畫",readAloud:"🔊 朗讀目前字幕",kbdPlay:"播放／暫停",kbdScene:"上一場／下一場",play:"▶ 播放預覽",pause:"⏸ 暫停",tipTitle:"專業小貼士",foot1:"緣影工坊 WedFilm Studio v2.0.0 · 相片影片只喺你裝置處理 · 素材搜尋由 Openverse／Pixabay 提供（Made with Openverse）",foot2:"免費、冇廣告、任何人可用；開源 MIT。商標／域名／社交帳號未查冊。",scene:"場",caption:"字幕",narration:"旁白",seconds:"秒數",asset:"素材",transition:"轉場",sfx:"音效",promptZh:"AI 提示詞（中文）",promptEn:"AI Prompt (EN)",copy:"複製",none:"（無）",demoAsset:"示範素材",ownAsset:"自己上載",total:"全片約",sec:"秒",searching:"搜尋緊…",noResult:"搵唔到結果，試下換搜尋詞。",needKey:"呢個來源需要免費 Key：喺進階模式填入，或者改用 Openverse（免 Key）。",added:"已加入素材",setMusic:"設為背景音樂",addToScene:"加入目前場景",localGen:"本機範本生成（未用 AI Key）",aiGen:"AI 生成完成",aiFail:"AI 連線失敗，已降級本機範本。",exporting:"輸出緊影片（實時錄製，請勿切換分頁）…",exportDone:"影片輸出完成，已下載。",exportNo:"呢個瀏覽器唔支援 MediaRecorder，請用 Chrome／Edge，或先輸出海報同分鏡表。",saved:"已儲存喺你部裝置",updateAvail:"有新版本可用，稍後更新都得。",musicNone:"（未揀音樂）",synthMusic:"內置合成音樂",comboTitle:"⚡ 一鍵預設組合（唔使逐樣揀）",comboHint:"一撳套用範本＋風格＋音樂節奏＋尺寸＋字幕樣式，之後逐樣改都得。",batchExport:"📦 一鍵批量輸出三尺寸",batchHint:"一次過出齊 16:9 大螢幕＋9:16 Reels＋1:1 方版海報 PNG。",ttsTitle:"🎙 Edge TTS 廣東話旁白（免費免 Key）",stockMatch:"一鍵配空鏡",kwLabel:"空鏡關鍵詞",subStyle:"字幕樣式",beatCalc:b=>`每拍 ${(60/b).toFixed(2)} 秒；建議每場 8 拍 ≈ ${(480/b).toFixed(1)} 秒，慢歌可 12 拍。`},
-"zh-Hans":{appName:"缘影工坊",modeSimple:"一般模式",modeAdv:"进阶模式",heroTitle:"从小时候，到三生三世，<br>拍成属于你们的婚礼电影",heroSub:"选故事范本、加照片影片、配音乐音效，再用 AI 动画提示词补齐梦幻场面。所有照片只在你的装置处理，不会上传。",st1:"1 选故事",st2:"2 填资料",st3:"3 分镜",st4:"4 素材库",st5:"5 风格音乐",st6:"6 AI 助手",st7:"7 输出",t1:"选一个故事范本",t1h:"专业婚礼片不是照片轮播，是讲故事。选范本后自动生成分镜，之后逐场改都可以。",t2:"新人资料",groom:"新郎名字",bride:"新娘名字",wdate:"婚礼日期",venue:"场地",story:"你们的故事要点（AI 写旁白会用）",genScenes:"✨ 按范本生成分镜剧本",demo:"用示范素材立刻试播",privacyNote:"🔒 照片、影片、音乐只在你的装置读取和剪接，不会上传到任何服务器。",t3:"分镜剧本",t3h:"每场改标题、字幕、旁白、秒数和素材。一般模式改字幕就够；进阶模式可调转场、音效和 AI 提示词。",addScene:"＋ 加一场",t4:"素材库：照片・影片・音乐・音效",t4h:"可以上传自己的素材，或去免费素材库搜索。程式会帮你记录每个素材的来源和授权，输出时一并导出鸣谢清单。",upMedia:"⬆ 上传照片／影片",upAudio:"⬆ 上传音乐／音效",libImage:"🖼 图片库",libVideo:"🎬 影片库",libAudio:"🎵 音乐库",libSfx:"🔔 音效库",libQuery:"搜索词（英文结果较多）",libSource:"素材来源",pixabayKey:"Pixabay 免费 API Key（只存你的装置）",pexelsKey:"Pexels API Key（如你已有；新申请暂停中）",libSearch:"🔍 搜索素材",myAssets:"我的素材",licTitle:"授权记录中心",exportCredits:"导出鸣谢／授权清单",t5:"风格与音乐",ratio:"画面比例",music:"背景音乐",bpm:"音乐 BPM（节拍）",beatHint:"节拍建议",applyBeat:"按节拍重设每场秒数",churchMode:"⛪ 教会婚礼模式（永不卖广告）",t6:"AI 助手（可选）",t6h:"没有 AI Key 也能用全部本机功能：范本旁白、逐场动画提示词一键复制去即梦／可灵／Runway 生成，再导入回来。有 Key 就可即场生成旁白文案。",aiNarration:"✍ 生成旁白文案",aiPrompts:"🎞 生成逐场 AI 动画提示词",exportPrompts:"导出提示词包",keyTitle:"AI Key 设置（预设 5 个、可加至 10 个，只存你的装置）",keyGuide:"建议次序：① 本地 Ollama／LM Studio（完全本机、不上传，需电脑硬件，模型约 2–8GB）② 免费额度不绑卡的云端 Key ③ 付费 Key（费用自付）。Key 只存你的装置，导出项目会自动剔除；额度用完会降级本机范本，不会弹付费升级。",t7:"预览与输出",t7h:"右边（手机在上面）即时预览。输出影片是 WebM 格式，宴会电脑和手机大多播到；如需 MP4，可用免费转档工具转换。",exportVideo:"🎬 输出影片 WebM",cancel:"取消",posterTitle:"海报／邀请图（PNG）",poster169:"封面 16:9",poster916:"手机 9:16",poster11:"方形 1:1",posterCard:"邀请卡 A6",moreExport:"其他导出",exportSrt:"字幕 SRT",exportStoryboard:"分镜表",exportProject:"项目 JSON",importProject:"导入项目",a11yTitle:"易用设置（长者／SEN）",optBig:"大字体",optContrast:"高对比",optMotion:"减少动画",readAloud:"🔊 朗读目前字幕",kbdPlay:"播放／暂停",kbdScene:"上一场／下一场",play:"▶ 播放预览",pause:"⏸ 暂停",tipTitle:"专业小贴士",foot1:"缘影工坊 WedFilm Studio v2.0.0 · 照片影片只在你的装置处理 · 素材搜索由 Openverse／Pixabay 提供（Made with Openverse）",foot2:"免费、无广告、任何人可用；开源 MIT。商标／域名／社交账号未查册。",scene:"场",caption:"字幕",narration:"旁白",seconds:"秒数",asset:"素材",transition:"转场",sfx:"音效",promptZh:"AI 提示词（中文）",promptEn:"AI Prompt (EN)",copy:"复制",none:"（无）",demoAsset:"示范素材",ownAsset:"自己上传",total:"全片约",sec:"秒",searching:"搜索中…",noResult:"找不到结果，试下换搜索词。",needKey:"这个来源需要免费 Key：在进阶模式填入，或改用 Openverse（免 Key）。",added:"已加入素材",setMusic:"设为背景音乐",addToScene:"加入目前场景",localGen:"本机范本生成（未用 AI Key）",aiGen:"AI 生成完成",aiFail:"AI 连线失败，已降级本机范本。",exporting:"输出影片中（实时录制，请勿切换分页）…",exportDone:"影片输出完成，已下载。",exportNo:"这个浏览器不支持 MediaRecorder，请用 Chrome／Edge，或先输出海报和分镜表。",saved:"已储存在你的装置",updateAvail:"有新版本可用，稍后更新也可以。",musicNone:"（未选音乐）",synthMusic:"内置合成音乐",comboTitle:"⚡ 一键预设组合（不用逐样选）",comboHint:"一按套用范本＋风格＋音乐节奏＋尺寸＋字幕样式，之后逐样改都可以。",batchExport:"📦 一键批量输出三尺寸",batchHint:"一次过出齐 16:9 大荧幕＋9:16 Reels＋1:1 方版海报 PNG。",ttsTitle:"🎙 Edge TTS 广东话旁白（免费免 Key）",stockMatch:"一键配空镜",kwLabel:"空镜关键词",subStyle:"字幕样式",beatCalc:b=>`每拍 ${(60/b).toFixed(2)} 秒；建议每场 8 拍 ≈ ${(480/b).toFixed(1)} 秒，慢歌可 12 拍。`},
-"en":{appName:"WedFilm Studio",modeSimple:"Simple",modeAdv:"Advanced",heroTitle:"From childhood to three lifetimes,<br>your wedding film, your story",heroSub:"Pick a story template, add photos and clips, score it with music and sound effects, and fill dream scenes with AI animation prompts. Photos never leave your device.",st1:"1 Story",st2:"2 Details",st3:"3 Scenes",st4:"4 Library",st5:"5 Style & Music",st6:"6 AI",st7:"7 Export",t1:"Choose a story template",t1h:"A professional wedding film tells a story — it is not a slideshow. Pick a template to auto-build scenes, then edit each one.",t2:"Couple details",groom:"Groom's name",bride:"Bride's name",wdate:"Wedding date",venue:"Venue",story:"Your story points (used by AI narration)",genScenes:"✨ Generate scenes from template",demo:"Try instantly with demo assets",privacyNote:"🔒 Photos, clips and music are read and edited only on your device — never uploaded.",t3:"Storyboard",t3h:"Edit title, caption, narration, duration and asset per scene. Simple mode: captions are enough. Advanced: transitions, SFX, AI prompts.",addScene:"＋ Add scene",t4:"Library: photos · video · music · SFX",t4h:"Upload your own media or search free stock libraries. Sources and licences are recorded and exported as a credits list.",upMedia:"⬆ Upload photos / video",upAudio:"⬆ Upload music / SFX",libImage:"🖼 Images",libVideo:"🎬 Video",libAudio:"🎵 Music",libSfx:"🔔 Sound FX",libQuery:"Search terms (English works best)",libSource:"Source",pixabayKey:"Pixabay free API key (stored on device only)",pexelsKey:"Pexels API key (if you have one; new keys paused)",libSearch:"🔍 Search library",myAssets:"My assets",licTitle:"Licence record centre",exportCredits:"Export credits / licences",t5:"Style & music",ratio:"Aspect ratio",music:"Background music",bpm:"Music BPM",beatHint:"Beat guide",applyBeat:"Reset scene lengths to beat",churchMode:"⛪ Church wedding mode (never any ads)",t6:"AI assistant (optional)",t6h:"Everything local works without an AI key: template narration and per-scene animation prompts to paste into Jimeng / Kling / Runway, then import the clips back. With a key, narration is generated live.",aiNarration:"✍ Generate narration",aiPrompts:"🎞 Generate AI animation prompts",exportPrompts:"Export prompt pack",keyTitle:"AI keys (5 default, up to 10, device only)",keyGuide:"Recommended order: ① Local Ollama / LM Studio (fully on-device, needs hardware, models ~2–8GB) ② Free-tier cloud keys with no card ③ Paid keys (your cost). Keys stay on your device and are stripped from exports; when quota runs out it falls back locally — no upsell pop-ups.",t7:"Preview & export",t7h:"Live preview on the right (top on phones). Video exports as WebM, playable on most venue PCs and phones; convert to MP4 with a free tool if needed.",exportVideo:"🎬 Export video (WebM)",cancel:"Cancel",posterTitle:"Poster / invitation image (PNG)",poster169:"Cover 16:9",poster916:"Phone 9:16",poster11:"Square 1:1",posterCard:"Invitation A6",moreExport:"More exports",exportSrt:"Subtitles SRT",exportStoryboard:"Storyboard",exportProject:"Project JSON",importProject:"Import project",a11yTitle:"Accessibility (seniors / SEN)",optBig:"Large text",optContrast:"High contrast",optMotion:"Reduce motion",readAloud:"🔊 Read current caption",kbdPlay:"Play / pause",kbdScene:"Previous / next scene",play:"▶ Play preview",pause:"⏸ Pause",tipTitle:"Pro tip",foot1:"WedFilm Studio v2.0.0 · Media stays on your device · Library search by Openverse / Pixabay (Made with Openverse)",foot2:"Free, ad-free, for everyone; open source (MIT). Trademark / domain / social handles not yet checked.",scene:"Scene",caption:"Caption",narration:"Narration",seconds:"Seconds",asset:"Asset",transition:"Transition",sfx:"Sound FX",promptZh:"AI prompt (Chinese)",promptEn:"AI Prompt (EN)",copy:"Copy",none:"(none)",demoAsset:"Demo asset",ownAsset:"Your upload",total:"Total ≈",sec:"s",searching:"Searching…",noResult:"No results — try other terms.",needKey:"This source needs a free key: add it in Advanced mode, or use Openverse (no key).",added:"Asset added",setMusic:"Set as music",addToScene:"Add to current scene",localGen:"Local template generation (no AI key used)",aiGen:"AI generation complete",aiFail:"AI connection failed — fell back to local templates.",exporting:"Exporting video (real-time recording, keep this tab open)…",exportDone:"Video exported and downloaded.",exportNo:"This browser lacks MediaRecorder — use Chrome/Edge, or export poster and storyboard first.",saved:"Saved on your device",updateAvail:"A new version is available — update whenever you like.",musicNone:"(no music)",synthMusic:"Built-in synth music",comboTitle:"⚡ One-tap preset combos",comboHint:"Apply template + style + music tempo + ratio + subtitle style in one tap; tweak anything after.",batchExport:"📦 Batch export 3 sizes",batchHint:"16:9 big screen + 9:16 Reels + 1:1 square posters in one go.",ttsTitle:"🎙 Edge TTS Cantonese narration (free, no key)",stockMatch:"Match B-roll",kwLabel:"B-roll keywords",subStyle:"Subtitle style",beatCalc:b=>`One beat = ${(60/b).toFixed(2)}s; try 8 beats per scene ≈ ${(480/b).toFixed(1)}s, or 12 for slow songs.`}};
+"zh-Hant":{appName:"囍影製作",modeSimple:"一般模式",modeAdv:"進階模式",heroTitle:"由小時候，到三生三世，<br>拍成屬於你哋嘅婚禮電影",heroSub:"揀故事範本、加相片影片、配音樂音效，再用 AI 動畫提示詞補齊夢幻場面。所有相片只喺你部裝置處理，唔會上傳。",st1:"1 揀故事",st2:"2 填資料",st3:"3 分鏡",st4:"4 素材庫",st5:"5 風格音樂",st6:"6 AI 助手",st7:"7 輸出",t1:"揀一個故事範本",t1h:"專業婚禮片唔係相片輪播，係講故事。揀範本後自動生成分鏡，之後逐場改都得。",t2:"新人資料",groom:"新郎名字",bride:"新娘名字",wdate:"婚禮日期",venue:"場地",story:"你哋嘅故事要點（AI 寫旁白會用）",genScenes:"✨ 按範本生成分鏡劇本",demo:"用示範素材即刻試播",privacyNote:"🔒 相片、影片、音樂只喺你部裝置讀取同剪接，唔會上傳去任何伺服器。",t3:"分鏡劇本",t3h:"每場改標題、字幕、旁白、秒數同素材。一般模式改字幕就夠；進階模式可調轉場、音效同 AI 提示詞。",addScene:"＋ 加一場",t4:"素材庫：相片・影片・音樂・音效",t4h:"可以上載自己嘅素材，或者去免費素材庫搜尋。程式會幫你記錄每個素材嘅來源同授權，輸出時一併匯出鳴謝清單。",upMedia:"⬆ 上載相片／影片",upAudio:"⬆ 上載音樂／音效",libImage:"🖼 圖片庫",libVideo:"🎬 影片庫",libAudio:"🎵 音樂庫",libSfx:"🔔 音效庫",libQuery:"搜尋詞（英文結果較多）",libSource:"素材來源",pixabayKey:"Pixabay 免費 API Key（只存你部裝置）",pexelsKey:"Pexels API Key（如你已有；新申請暫停中）",libSearch:"🔍 搜尋素材",myAssets:"我嘅素材",licTitle:"授權紀錄中心",exportCredits:"匯出鳴謝／授權清單",t5:"風格與音樂",ratio:"畫面比例",music:"背景音樂",bpm:"音樂 BPM（節拍）",beatHint:"節拍建議",applyBeat:"按節拍重設每場秒數",churchMode:"⛪ 教會婚禮模式（永不賣廣告）",t6:"AI 助手（可選）",t6h:"冇 AI Key 都用到全部本機功能：範本旁白、逐場動畫提示詞一鍵複製去即夢／可靈／Runway 生成，再匯入返嚟。有 Key 就可即場生成旁白文案。",aiNarration:"✍ 生成旁白文案",aiPrompts:"🎞 生成逐場 AI 動畫提示詞",exportPrompts:"匯出提示詞包",keyTitle:"AI Key 設定（預設 5 個、可加至 10 個，只存你部裝置）",keyGuide:"建議次序：① 本地 Ollama／LM Studio（完全本機、唔上傳，需電腦硬件，模型約 2–8GB）② 免費額度唔綁卡嘅雲端 Key ③ 付費 Key（費用自付）。Key 只存你部裝置，匯出專案會自動剔除；額度用完會降級本機範本，唔會彈付費升級。",t7:"預覽與輸出",t7h:"右邊（手機喺上面）即時預覽。輸出影片係 WebM 格式，宴會電腦同手機大多播到；如需 MP4，可用免費轉檔工具轉換。",exportVideo:"🎬 輸出影片 WebM",cancel:"取消",posterTitle:"海報／邀請圖（PNG）",poster169:"封面 16:9",poster916:"手機 9:16",poster11:"方形 1:1",posterCard:"邀請卡 A6",moreExport:"其他匯出",exportSrt:"字幕 SRT",exportStoryboard:"分鏡表",exportProject:"專案 JSON",importProject:"匯入專案",a11yTitle:"易用設定（長者／SEN）",optBig:"大字體",optContrast:"高對比",optMotion:"減少動畫",readAloud:"🔊 朗讀目前字幕",kbdPlay:"播放／暫停",kbdScene:"上一場／下一場",play:"▶ 播放預覽",pause:"⏸ 暫停",tipTitle:"專業小貼士",foot1:"囍影製作 JoyWed Studio v2.1.0 · 相片影片只喺你裝置處理 · 素材搜尋由 Openverse／Pixabay 提供（Made with Openverse）",foot2:"免費、冇廣告、任何人可用；開源 MIT。商標／域名／社交帳號未查冊。",scene:"場",caption:"字幕",narration:"旁白",seconds:"秒數",asset:"素材",transition:"轉場",sfx:"音效",promptZh:"AI 提示詞（中文）",promptEn:"AI Prompt (EN)",copy:"複製",none:"（無）",demoAsset:"示範素材",ownAsset:"自己上載",total:"全片約",sec:"秒",searching:"搜尋緊…",noResult:"搵唔到結果，試下換搜尋詞。",needKey:"呢個來源需要免費 Key：喺進階模式填入，或者改用 Openverse（免 Key）。",added:"已加入素材",setMusic:"設為背景音樂",addToScene:"加入目前場景",localGen:"本機範本生成（未用 AI Key）",aiGen:"AI 生成完成",aiFail:"AI 連線失敗，已降級本機範本。",exporting:"輸出緊影片（實時錄製，請勿切換分頁）…",exportDone:"影片輸出完成，已下載。",exportNo:"呢個瀏覽器唔支援 MediaRecorder，請用 Chrome／Edge，或先輸出海報同分鏡表。",saved:"已儲存喺你部裝置",updateAvail:"有新版本可用，稍後更新都得。",musicNone:"（未揀音樂）",synthMusic:"內置合成音樂",comboTitle:"⚡ 一鍵預設組合（唔使逐樣揀）",comboHint:"一撳套用範本＋風格＋音樂節奏＋尺寸＋字幕樣式，之後逐樣改都得。",batchExport:"📦 一鍵批量輸出三尺寸",batchHint:"一次過出齊 16:9 大螢幕＋9:16 Reels＋1:1 方版海報 PNG。",ttsTitle:"🎙 Edge TTS 廣東話旁白（免費免 Key）",stockMatch:"一鍵配空鏡",kwLabel:"空鏡關鍵詞",subStyle:"字幕樣式",beatCalc:b=>`每拍 ${(60/b).toFixed(2)} 秒；建議每場 8 拍 ≈ ${(480/b).toFixed(1)} 秒，慢歌可 12 拍。`},
+"zh-Hans":{appName:"囍影製作",modeSimple:"一般模式",modeAdv:"进阶模式",heroTitle:"从小时候，到三生三世，<br>拍成属于你们的婚礼电影",heroSub:"选故事范本、加照片影片、配音乐音效，再用 AI 动画提示词补齐梦幻场面。所有照片只在你的装置处理，不会上传。",st1:"1 选故事",st2:"2 填资料",st3:"3 分镜",st4:"4 素材库",st5:"5 风格音乐",st6:"6 AI 助手",st7:"7 输出",t1:"选一个故事范本",t1h:"专业婚礼片不是照片轮播，是讲故事。选范本后自动生成分镜，之后逐场改都可以。",t2:"新人资料",groom:"新郎名字",bride:"新娘名字",wdate:"婚礼日期",venue:"场地",story:"你们的故事要点（AI 写旁白会用）",genScenes:"✨ 按范本生成分镜剧本",demo:"用示范素材立刻试播",privacyNote:"🔒 照片、影片、音乐只在你的装置读取和剪接，不会上传到任何服务器。",t3:"分镜剧本",t3h:"每场改标题、字幕、旁白、秒数和素材。一般模式改字幕就够；进阶模式可调转场、音效和 AI 提示词。",addScene:"＋ 加一场",t4:"素材库：照片・影片・音乐・音效",t4h:"可以上传自己的素材，或去免费素材库搜索。程式会帮你记录每个素材的来源和授权，输出时一并导出鸣谢清单。",upMedia:"⬆ 上传照片／影片",upAudio:"⬆ 上传音乐／音效",libImage:"🖼 图片库",libVideo:"🎬 影片库",libAudio:"🎵 音乐库",libSfx:"🔔 音效库",libQuery:"搜索词（英文结果较多）",libSource:"素材来源",pixabayKey:"Pixabay 免费 API Key（只存你的装置）",pexelsKey:"Pexels API Key（如你已有；新申请暂停中）",libSearch:"🔍 搜索素材",myAssets:"我的素材",licTitle:"授权记录中心",exportCredits:"导出鸣谢／授权清单",t5:"风格与音乐",ratio:"画面比例",music:"背景音乐",bpm:"音乐 BPM（节拍）",beatHint:"节拍建议",applyBeat:"按节拍重设每场秒数",churchMode:"⛪ 教会婚礼模式（永不卖广告）",t6:"AI 助手（可选）",t6h:"没有 AI Key 也能用全部本机功能：范本旁白、逐场动画提示词一键复制去即梦／可灵／Runway 生成，再导入回来。有 Key 就可即场生成旁白文案。",aiNarration:"✍ 生成旁白文案",aiPrompts:"🎞 生成逐场 AI 动画提示词",exportPrompts:"导出提示词包",keyTitle:"AI Key 设置（预设 5 个、可加至 10 个，只存你的装置）",keyGuide:"建议次序：① 本地 Ollama／LM Studio（完全本机、不上传，需电脑硬件，模型约 2–8GB）② 免费额度不绑卡的云端 Key ③ 付费 Key（费用自付）。Key 只存你的装置，导出项目会自动剔除；额度用完会降级本机范本，不会弹付费升级。",t7:"预览与输出",t7h:"右边（手机在上面）即时预览。输出影片是 WebM 格式，宴会电脑和手机大多播到；如需 MP4，可用免费转档工具转换。",exportVideo:"🎬 输出影片 WebM",cancel:"取消",posterTitle:"海报／邀请图（PNG）",poster169:"封面 16:9",poster916:"手机 9:16",poster11:"方形 1:1",posterCard:"邀请卡 A6",moreExport:"其他导出",exportSrt:"字幕 SRT",exportStoryboard:"分镜表",exportProject:"项目 JSON",importProject:"导入项目",a11yTitle:"易用设置（长者／SEN）",optBig:"大字体",optContrast:"高对比",optMotion:"减少动画",readAloud:"🔊 朗读目前字幕",kbdPlay:"播放／暂停",kbdScene:"上一场／下一场",play:"▶ 播放预览",pause:"⏸ 暂停",tipTitle:"专业小贴士",foot1:"囍影製作 JoyWed Studio v2.1.0 · 照片影片只在你的装置处理 · 素材搜索由 Openverse／Pixabay 提供（Made with Openverse）",foot2:"免费、无广告、任何人可用；开源 MIT。商标／域名／社交账号未查册。",scene:"场",caption:"字幕",narration:"旁白",seconds:"秒数",asset:"素材",transition:"转场",sfx:"音效",promptZh:"AI 提示词（中文）",promptEn:"AI Prompt (EN)",copy:"复制",none:"（无）",demoAsset:"示范素材",ownAsset:"自己上传",total:"全片约",sec:"秒",searching:"搜索中…",noResult:"找不到结果，试下换搜索词。",needKey:"这个来源需要免费 Key：在进阶模式填入，或改用 Openverse（免 Key）。",added:"已加入素材",setMusic:"设为背景音乐",addToScene:"加入目前场景",localGen:"本机范本生成（未用 AI Key）",aiGen:"AI 生成完成",aiFail:"AI 连线失败，已降级本机范本。",exporting:"输出影片中（实时录制，请勿切换分页）…",exportDone:"影片输出完成，已下载。",exportNo:"这个浏览器不支持 MediaRecorder，请用 Chrome／Edge，或先输出海报和分镜表。",saved:"已储存在你的装置",updateAvail:"有新版本可用，稍后更新也可以。",musicNone:"（未选音乐）",synthMusic:"内置合成音乐",comboTitle:"⚡ 一键预设组合（不用逐样选）",comboHint:"一按套用范本＋风格＋音乐节奏＋尺寸＋字幕样式，之后逐样改都可以。",batchExport:"📦 一键批量输出三尺寸",batchHint:"一次过出齐 16:9 大荧幕＋9:16 Reels＋1:1 方版海报 PNG。",ttsTitle:"🎙 Edge TTS 广东话旁白（免费免 Key）",stockMatch:"一键配空镜",kwLabel:"空镜关键词",subStyle:"字幕样式",beatCalc:b=>`每拍 ${(60/b).toFixed(2)} 秒；建议每场 8 拍 ≈ ${(480/b).toFixed(1)} 秒，慢歌可 12 拍。`},
+"en":{appName:"JoyWed Studio",modeSimple:"Simple",modeAdv:"Advanced",heroTitle:"From childhood to three lifetimes,<br>your wedding film, your story",heroSub:"Pick a story template, add photos and clips, score it with music and sound effects, and fill dream scenes with AI animation prompts. Photos never leave your device.",st1:"1 Story",st2:"2 Details",st3:"3 Scenes",st4:"4 Library",st5:"5 Style & Music",st6:"6 AI",st7:"7 Export",t1:"Choose a story template",t1h:"A professional wedding film tells a story — it is not a slideshow. Pick a template to auto-build scenes, then edit each one.",t2:"Couple details",groom:"Groom's name",bride:"Bride's name",wdate:"Wedding date",venue:"Venue",story:"Your story points (used by AI narration)",genScenes:"✨ Generate scenes from template",demo:"Try instantly with demo assets",privacyNote:"🔒 Photos, clips and music are read and edited only on your device — never uploaded.",t3:"Storyboard",t3h:"Edit title, caption, narration, duration and asset per scene. Simple mode: captions are enough. Advanced: transitions, SFX, AI prompts.",addScene:"＋ Add scene",t4:"Library: photos · video · music · SFX",t4h:"Upload your own media or search free stock libraries. Sources and licences are recorded and exported as a credits list.",upMedia:"⬆ Upload photos / video",upAudio:"⬆ Upload music / SFX",libImage:"🖼 Images",libVideo:"🎬 Video",libAudio:"🎵 Music",libSfx:"🔔 Sound FX",libQuery:"Search terms (English works best)",libSource:"Source",pixabayKey:"Pixabay free API key (stored on device only)",pexelsKey:"Pexels API key (if you have one; new keys paused)",libSearch:"🔍 Search library",myAssets:"My assets",licTitle:"Licence record centre",exportCredits:"Export credits / licences",t5:"Style & music",ratio:"Aspect ratio",music:"Background music",bpm:"Music BPM",beatHint:"Beat guide",applyBeat:"Reset scene lengths to beat",churchMode:"⛪ Church wedding mode (never any ads)",t6:"AI assistant (optional)",t6h:"Everything local works without an AI key: template narration and per-scene animation prompts to paste into Jimeng / Kling / Runway, then import the clips back. With a key, narration is generated live.",aiNarration:"✍ Generate narration",aiPrompts:"🎞 Generate AI animation prompts",exportPrompts:"Export prompt pack",keyTitle:"AI keys (5 default, up to 10, device only)",keyGuide:"Recommended order: ① Local Ollama / LM Studio (fully on-device, needs hardware, models ~2–8GB) ② Free-tier cloud keys with no card ③ Paid keys (your cost). Keys stay on your device and are stripped from exports; when quota runs out it falls back locally — no upsell pop-ups.",t7:"Preview & export",t7h:"Live preview on the right (top on phones). Video exports as WebM, playable on most venue PCs and phones; convert to MP4 with a free tool if needed.",exportVideo:"🎬 Export video (WebM)",cancel:"Cancel",posterTitle:"Poster / invitation image (PNG)",poster169:"Cover 16:9",poster916:"Phone 9:16",poster11:"Square 1:1",posterCard:"Invitation A6",moreExport:"More exports",exportSrt:"Subtitles SRT",exportStoryboard:"Storyboard",exportProject:"Project JSON",importProject:"Import project",a11yTitle:"Accessibility (seniors / SEN)",optBig:"Large text",optContrast:"High contrast",optMotion:"Reduce motion",readAloud:"🔊 Read current caption",kbdPlay:"Play / pause",kbdScene:"Previous / next scene",play:"▶ Play preview",pause:"⏸ Pause",tipTitle:"Pro tip",foot1:"JoyWed Studio v2.1.0 · Media stays on your device · Library search by Openverse / Pixabay (Made with Openverse)",foot2:"Free, ad-free, for everyone; open source (MIT). Trademark / domain / social handles not yet checked.",scene:"Scene",caption:"Caption",narration:"Narration",seconds:"Seconds",asset:"Asset",transition:"Transition",sfx:"Sound FX",promptZh:"AI prompt (Chinese)",promptEn:"AI Prompt (EN)",copy:"Copy",none:"(none)",demoAsset:"Demo asset",ownAsset:"Your upload",total:"Total ≈",sec:"s",searching:"Searching…",noResult:"No results — try other terms.",needKey:"This source needs a free key: add it in Advanced mode, or use Openverse (no key).",added:"Asset added",setMusic:"Set as music",addToScene:"Add to current scene",localGen:"Local template generation (no AI key used)",aiGen:"AI generation complete",aiFail:"AI connection failed — fell back to local templates.",exporting:"Exporting video (real-time recording, keep this tab open)…",exportDone:"Video exported and downloaded.",exportNo:"This browser lacks MediaRecorder — use Chrome/Edge, or export poster and storyboard first.",saved:"Saved on your device",updateAvail:"A new version is available — update whenever you like.",musicNone:"(no music)",synthMusic:"Built-in synth music",comboTitle:"⚡ One-tap preset combos",comboHint:"Apply template + style + music tempo + ratio + subtitle style in one tap; tweak anything after.",batchExport:"📦 Batch export 3 sizes",batchHint:"16:9 big screen + 9:16 Reels + 1:1 square posters in one go.",ttsTitle:"🎙 Edge TTS Cantonese narration (free, no key)",stockMatch:"Match B-roll",kwLabel:"B-roll keywords",subStyle:"Subtitle style",beatCalc:b=>`One beat = ${(60/b).toFixed(2)}s; try 8 beats per scene ≈ ${(480/b).toFixed(1)}s, or 12 for slow songs.`}};
 let lang=localStorage.getItem("wedfilm-lang")||"zh-Hant";
 const t=k=>I18N[lang][k]??I18N["zh-Hant"][k]??k;
 
@@ -526,7 +2937,7 @@ const TIPS=["童年相唔使多，兩人各 3–4 張、由細到大排，已經
 
 /* ---------- state ---------- */
 let uid=1;
-const APP_VERSION="2.0.0";
+const APP_VERSION="2.1.0";
 const state={templateId:"childhood",styleId:"korean",ratio:"16:9",scenes:[],assets:[],musicId:"synth",libType:"image",church:false,combo:"",subStyle:{size:1,pos:"bottom",bg:true}};
 const style=()=>STYLES.find(s=>s.id===state.styleId)||STYLES[0];
 const tpl=()=>TEMPLATES.find(s=>s.id===state.templateId)||TEMPLATES[0];
@@ -927,26 +3338,26 @@ const st=style();x.fillStyle="#fff";x.textAlign="center";x.shadowColor="rgba(0,0
 x.font=`700 ${Math.round(H*.055)}px ${st.font}`;x.fillText(`${$("#groom").value} ♥ ${$("#bride").value}`,W/2,H*.16);
 x.font=`${Math.round(H*.032)}px ${st.font}`;
 const d=$("#wdate").value;x.fillText([d,$("#venue").value].filter(Boolean).join(" · "),W/2,H*.225);
-x.shadowBlur=0;c.toBlob(b=>{download(name||`wedfilm-poster-${size}.png`,b);res(b)},"image/png");toast("PNG ✓")})}
+x.shadowBlur=0;c.toBlob(b=>{download(name||`joywed-poster-${size}.png`,b);res(b)},"image/png");toast("PNG ✓")})}
 function srtTime(s){const h=String(Math.floor(s/3600)).padStart(2,"0"),m=String(Math.floor(s%3600/60)).padStart(2,"0"),
 sec=String(Math.floor(s%60)).padStart(2,"0"),ms=String(Math.round((s%1)*1000)).padStart(3,"0");return `${h}:${m}:${sec},${ms}`}
 function exportSrt(){let acc=0;const out=state.scenes.map((s,i)=>{const a=acc;acc+=+s.seconds||6;
-return `${i+1}\n${srtTime(a)} --> ${srtTime(acc)}\n${s.caption}\n`}).join("\n");dlText("wedfilm-subtitles.srt",out)}
-function exportStoryboard(){dlText("wedfilm-storyboard.md",`# 分鏡表 — ${$("#groom").value} & ${$("#bride").value}\n範本：${tpl().name[0]}｜風格：${style().name[0]}｜全長約 ${fmt(totalSec())}\n\n`+
+return `${i+1}\n${srtTime(a)} --> ${srtTime(acc)}\n${s.caption}\n`}).join("\n");dlText("joywed-subtitles.srt",out)}
+function exportStoryboard(){dlText("joywed-storyboard.md",`# 分鏡表 — ${$("#groom").value} & ${$("#bride").value}\n範本：${tpl().name[0]}｜風格：${style().name[0]}｜全長約 ${fmt(totalSec())}\n\n`+
 state.scenes.map((s,i)=>`## ${i+1}. ${s.title}（${s.seconds}s，轉場 ${s.transition}，音效 ${s.sfx}）\n- 字幕：${s.caption}\n- 旁白：${s.narration}\n- 建議素材：${s.assetHint}\n- 音樂情緒：${s.musicMood}\n- AI 提示詞：${s.promptZh}\n`).join("\n")+"\n"+creditsText())}
-function exportProject(){const proj={app:"WedFilm Studio",version:APP_VERSION,templateId:state.templateId,subStyle:state.subStyle,combo:state.combo,styleId:state.styleId,ratio:state.ratio,
+function exportProject(){const proj={app:"JoyWed Studio",version:APP_VERSION,templateId:state.templateId,subStyle:state.subStyle,combo:state.combo,styleId:state.styleId,ratio:state.ratio,
 groom:$("#groom").value,bride:$("#bride").value,date:$("#wdate").value,venue:$("#venue").value,story:$("#story").value,
 scenes:state.scenes.map(({assetId,...rest})=>rest),
 assets:state.assets.filter(a=>!a.url.startsWith("blob:")).map(({id,...rest})=>rest),
-note:"本機上載素材（blob）唔會入專案檔，請重新匯入；AI Key 已剔除。"};
-dlText("wedfilm-project.json",JSON.stringify(proj,null,2),"application/json")}
+note:"本機上載素材（blob）唔會入專案檔，請重新匯入；AI Key 已剔除。",...($("#blessEpExport")?.checked&&localStorage.getItem("wedfilm-bless-endpoint")?{blessEndpoint:localStorage.getItem("wedfilm-bless-endpoint")}:{})};
+dlText("joywed-project.json",JSON.stringify(proj,null,2),"application/json")}
 async function importProject(file){try{const p=JSON.parse(await file.text());
 state.templateId=p.templateId||"childhood";state.styleId=p.styleId||"korean";state.ratio=p.ratio||"16:9";if(p.subStyle)state.subStyle=p.subStyle;state.combo=p.combo||"";
 $("#groom").value=p.groom||"";$("#bride").value=p.bride||"";$("#wdate").value=p.date||"";$("#venue").value=p.venue||"";$("#story").value=p.story||"";
 $("#ratio").value=state.ratio;seedDemo();
 (p.assets||[]).forEach(a=>{if(!state.assets.some(x=>x.url===a.url))addAsset(a)});
 state.scenes=(p.scenes||[]).map(s=>({id:"s"+(uid++),assetId:"",...s}));
-renderTemplates();renderStyles();renderScenes();setRatio();seekScene(0);toast(t("saved"));
+if(p.blessEndpoint&&/^https:\/\//.test(p.blessEndpoint)){localStorage.setItem("wedfilm-bless-endpoint",p.blessEndpoint);const ep=$("#blessEndpoint");if(ep)ep.value=p.blessEndpoint}renderTemplates();renderStyles();renderScenes();setRatio();seekScene(0);toast(t("saved"));
 }catch(e){toast("⚠ "+e.message)}}
 
 /* ---------- settings / ad / i18n apply ---------- */
@@ -1073,7 +3484,7 @@ function applyCombo(id){const c=COMBOS.find(x=>x.id===id);if(!c)return;state.com
 function ttsCommands(){const v=$("#ttsVoice").value,r=$("#ttsRate").value;
  return state.scenes.map((s,i)=>`edge-tts --voice ${v} --rate=${r} --text "${(s.narration||s.caption).replace(/"/g,"")}" --write-media scene-${String(i+1).padStart(2,"0")}.mp3`).join("\n")}
 function ttsPack(){return `Edge TTS 廣東話旁白稿包 — ${$("#groom").value} & ${$("#bride").value}
-誠實標示：Edge TTS 免費免 Key，但瀏覽器唔可以直接連。請喺電腦生成後匯入返緣影工坊。
+誠實標示：Edge TTS 免費免 Key，但瀏覽器唔可以直接連。請喺電腦生成後匯入返囍影製作。
 步驟：1) 安裝 Python 後執行 pip install edge-tts
 2) 逐場執行下面指令（或用 MoneyPrinterTurbo 等工具揀同一把聲）
 3) 將 scene-01.mp3、scene-02.mp3… 匯入本程式「匯入旁白音檔」，自動按場次對位
@@ -1115,11 +3526,11 @@ function alignSubtitles(){let changed=0;
  $("#ttsStatus").textContent="✓ 已按旁白句段對齊（廣東話約每秒 4.2 字估算"+(changed?"，調整咗 "+changed+" 場秒數":"")+"）；匯入真旁白音檔會用實際音長再校準。";
  toast("✓ 字幕已對齊")}
 function exportAlignedSrt(){const segs=alignSegments();
- dlText("wedfilm-subtitles-aligned.srt",segs.map((g,i)=>`${i+1}\n${srtTime(g.start)} --> ${srtTime(g.end)}\n${g.text}\n`).join("\n"))}
+ dlText("joywed-subtitles-aligned.srt",segs.map((g,i)=>`${i+1}\n${srtTime(g.start)} --> ${srtTime(g.end)}\n${g.text}\n`).join("\n"))}
 
 /* ---------- v1.2: batch multi-size export ---------- */
 async function exportBatch(){const st=$("#batchStatus");st.textContent="批量輸出緊…";
- const sizes=[["1920x1080","wedfilm-batch-16x9-bigscreen.png"],["1080x1920","wedfilm-batch-9x16-reels.png"],["1080x1080","wedfilm-batch-1x1-square.png"]];
+ const sizes=[["1920x1080","joywed-batch-16x9-bigscreen.png"],["1080x1920","joywed-batch-9x16-reels.png"],["1080x1080","joywed-batch-1x1-square.png"]];
  for(const [size,name] of sizes){await exportPoster(size,name);await new Promise(r=>setTimeout(r,350))}
  st.textContent="✓ 三尺寸海報已下載（16:9 大螢幕／9:16 Reels／1:1 方版）。影片批量：切換比例後逐個輸出 WebM，或用桌面 FFmpeg 伴侶出 MP4。";
  toast("✓ 批量輸出完成")}
@@ -1163,12 +3574,12 @@ applyLang();genScenes();setRatio();checkUpdate();renderInterview();runQC();initF
   im.src=a.url};
  $("#addSlot").onclick=()=>{if(keyCount<10){keyCount++;localStorage.setItem("wedfilm-keycount",keyCount);renderKeySlots()}else toast("最多 10 個")};
  $$("[data-preset]").forEach(b=>b.onclick=()=>{keyCount=+b.dataset.preset;localStorage.setItem("wedfilm-keycount",keyCount);renderKeySlots();toast("✓ 已套用推薦組合")});
- $("#exportHandoff").onclick=()=>dlText("wedfilm-ai-handoff.txt",handoffPack());
+ $("#exportHandoff").onclick=()=>dlText("joywed-ai-handoff.txt",handoffPack());
  $("#importAi").onchange=e=>importAiClips(e.target.files);
  $("#exportFirstFrames").onclick=()=>{state.scenes.forEach((s,i)=>{const c=document.createElement("canvas");c.width=1920;c.height=1080;drawScene(c.getContext("2d"),1920,1080,s,1);c.toBlob(b=>download(`scene-${String(i+1).padStart(2,"0")}-firstframe.png`,b),"image/png")});toast("PNG ✓")};
  $$("[data-suite]").forEach(b=>b.onclick=()=>exportSuite(b.dataset.suite));
  $("#interviewApply").onclick=()=>{const ans=$$("#interview [data-iv]").map((el,i)=>el.value.trim()?INTERVIEW[i]+" "+el.value.trim():"").filter(Boolean).join("；");if(ans){$("#story").value=($("#story").value+" "+ans).trim();toast(t("saved"))}};
- $("#venuePack").onclick=()=>dlText("wedfilm-venue-pack.txt","現場播放包清單\n1. 專業版 MP4（1920x1080 H.264+AAC，-14 LUFS）放 USB + 筆電各一份\n2. 預覽版 WebM 後備\n3. 提早到場試大螢幕：字幕安全區、音量、比例 16:9\n4. 倒數片頭：開場標題已內置第一場\n5. 長者大字幕版：一般模式開大字體再輸出\n6. 離線播放清單：影片、海報、鳴謝清單\n"+creditsText());
+ $("#venuePack").onclick=()=>dlText("joywed-venue-pack.txt","現場播放包清單\n1. 專業版 MP4（1920x1080 H.264+AAC，-14 LUFS）放 USB + 筆電各一份\n2. 預覽版 WebM 後備\n3. 提早到場試大螢幕：字幕安全區、音量、比例 16:9\n4. 倒數片頭：開場標題已內置第一場\n5. 長者大字幕版：一般模式開大字體再輸出\n6. 離線播放清單：影片、海報、鳴謝清單\n"+creditsText());
 $("#modeSimple").onclick=()=>setMode(false);$("#modeAdv").onclick=()=>setMode(true);
 function setMode(adv){document.body.classList.toggle("advanced",adv);
 $("#modeSimple").setAttribute("aria-pressed",!adv);$("#modeAdv").setAttribute("aria-pressed",adv);localStorage.setItem("wedfilm-mode",adv?"adv":"simple")}
@@ -1189,9 +3600,9 @@ $("#bpm").oninput=updateBeat;
 $("#applyBeat").onclick=()=>{const sec=Math.max(3,Math.round(480/(+$("#bpm").value||72)));state.scenes.forEach(s=>s.seconds=sec);renderScenes();drawFrame(playhead)};
 $("#churchMode").onchange=e=>{state.church=e.target.checked;};
 $("#aiNarration").onclick=aiNarration;$("#aiPrompts").onclick=()=>genPrompts(true);
-$("#exportPrompts").onclick=()=>dlText("wedfilm-prompt-pack.txt",promptPack());
+$("#exportPrompts").onclick=()=>dlText("joywed-prompt-pack.txt",promptPack());
 $("#exportBatch").onclick=exportBatch;
-$("#exportTts").onclick=()=>dlText("wedfilm-edge-tts-pack.txt",ttsPack());
+$("#exportTts").onclick=()=>dlText("joywed-edge-tts-pack.txt",ttsPack());
 $("#copyTts").onclick=()=>{navigator.clipboard?.writeText(ttsCommands());toast(t("copy")+" ✓")};
 $("#importNarration").onchange=e=>importNarration(e.target.files);
 $("#alignSubs").onclick=alignSubtitles;
@@ -1202,8 +3613,8 @@ $("#subBg").onchange=e=>{state.subStyle.bg=e.target.checked;drawFrame(playhead)}
 $("#exportVideo").onclick=exportVideo;$("#cancelExport").onclick=()=>exportCancelled=true;
 $$("[data-poster]").forEach(b=>b.onclick=()=>exportPoster(b.dataset.poster));
 $("#exportSrt").onclick=exportSrt;
- $("#exportConcat").onclick=()=>dlText("wedfilm-concat-handoff.txt","Concat 專業精剪交接包\n1. 匯入專案 JSON 同素材清單（見鳴謝清單）\n2. 字幕用 SRT 匯入\n3. 如用 Concat MCP/JSON-RPC，叫 Agent 按分鏡表逐場排時間線、加轉場、輸出 H.264 4K\n4. Concat 係 AGPL-3.0 beta 外部工具，本程式唔捆綁其程式碼\n\n"+promptPack()+"\n"+creditsText());$("#exportStoryboard").onclick=exportStoryboard;
-$("#exportProject").onclick=exportProject;$("#exportCredits").onclick=()=>dlText("wedfilm-credits.txt",creditsText());
+ $("#exportConcat").onclick=()=>dlText("joywed-concat-handoff.txt","Concat 專業精剪交接包\n1. 匯入專案 JSON 同素材清單（見鳴謝清單）\n2. 字幕用 SRT 匯入\n3. 如用 Concat MCP/JSON-RPC，叫 Agent 按分鏡表逐場排時間線、加轉場、輸出 H.264 4K\n4. Concat 係 AGPL-3.0 beta 外部工具，本程式唔捆綁其程式碼\n\n"+promptPack()+"\n"+creditsText());$("#exportStoryboard").onclick=exportStoryboard;
+$("#exportProject").onclick=exportProject;$("#exportCredits").onclick=()=>dlText("joywed-credits.txt",creditsText());
 $("#importProject").onchange=e=>e.target.files[0]&&importProject(e.target.files[0]);
 $("#playBtn").onclick=play;
 $("#prevScene").onclick=()=>seekScene(Math.max(0,curScene-1));
@@ -1244,7 +3655,7 @@ const getBless=()=>JSON.parse(localStorage.getItem(blessKey)||"[]");
 function renderBless(){const list=getBless();const el=$("#blessList");if(!el)return;
  el.innerHTML=list.length?list.map((b,i)=>`<div>💌 <b>${v2esc(b.name)}</b>：${v2esc(b.msg)} <button class="iconbtn" data-bless-del="${i}" aria-label="delete">🗑</button></div>`).join(""):"未有祝福。";
  el.querySelectorAll("[data-bless-del]").forEach(btn=>btn.onclick=()=>{const l=getBless();l.splice(+btn.dataset.blessDel,1);localStorage.setItem(blessKey,JSON.stringify(l));renderBless()})}
-function blessAdd(){const name=$("#blessName").value.trim(),msg=$("#blessMsg").value.trim();
+function blessAdd(){const name=$("#blessName").value.trim().slice(0,30),msg=$("#blessMsg").value.trim().slice(0,200);
  if(!name||!msg){toast("填埋名字同祝福先");return}
  const l=getBless();l.push({name,msg,at:new Date().toISOString()});localStorage.setItem(blessKey,JSON.stringify(l));
  $("#blessName").value="";$("#blessMsg").value="";renderBless();toast("祝福已加入（只存本機）✓")}
@@ -1257,15 +3668,13 @@ function blessToScenes(){const l=getBless();if(!l.length){toast("未有祝福");
  state.scenes.splice(insertAt,0,...scenes);renderScenes();runQC();
  toast(`已加入 ${scenes.length} 場祝福分鏡 ✓`)}
 function blessExport(){const l=getBless();
- dlText("wedfilm-blessings-qr-design.txt",
- "賓客祝福清單（本機原型）\n"+"=".repeat(30)+"\n"+
+ dlText("joywed-blessings.txt",
+ "賓客祝福清單\n"+"=".repeat(30)+"\n"+
  (l.map(b=>`- ${b.name}：${b.msg}`).join("\n")||"（未有祝福）")+
- "\n\nQR 收集設計說明（未開通）\n"+"-".repeat(30)+
- "\n1. 公開 QR 收集需要公開後端部署，必須經 Kenny 批准先可開通。"+
- "\n2. 私隱同意設計：收集前明示用途（只用於婚禮影片）、保存期限、刪除方法；小朋友相片要家長同意。"+
- "\n3. 審核機制：祝福先入待審清單，新人批准先入片；唔自動公開。"+
- "\n4. 技術建議：GitHub Pages 前端＋受控後端（或表單服務），傳輸加密，活動後刪除原始資料。"+
- "\n5. 本機原型而家做到：文字祝福匯入、相片匯入、加入分鏡、匯出清單。")}
+ "\n\n祝福 QR 用法\n"+"-".repeat(30)+
+ "\n新人：生成 QR → 下載座枱卡放宴會枱 → 賓客掃碼寫祝福 → 經 WhatsApp／分享傳返 → 貼祝福碼匯入 → 加入分鏡。"+
+ "\n誠實架構：本程式冇自己後端，唔自動收集；自動收集要新人自己設定 https 端點（Apps Script／Formspree），資料去新人自己帳戶。"+
+ "\n私隱：賓客送出前要勾選同意；祝福只用於婚禮影片／現場播放；唔好收集電話地址等敏感資料。")}
 /* 3 old photo restore + character lock */
 function renderRestoreSel(){const sel=$("#restoreSel");if(!sel)return;
  const imgs=state.assets.filter(a=>a.kind==="image");
@@ -1284,7 +3693,7 @@ function lockEras(){const g=$("#groom").value||"新郎",b=$("#bride").value||"�
  $("#groomLook").value=`${g}：同一面孔三世不變；古代書生青衫、民國西裝油頭、現代深藍西裝`;
  $("#brideLook").value=`${b}：同一面孔三世不變；古代小姐襦裙油紙傘、民國旗袍波浪髮、現代白婚紗`;
  v2Status("#lockStatus","三世造型鎖定已填入 AI 助手區，匯出交接包會自動帶埋。");toast("角色鎖定套用 ✓")}
-function lockSheet(){dlText("wedfilm-character-lock.txt",
+function lockSheet(){dlText("joywed-character-lock.txt",
  `三生三世角色一致性設定表\n${"=".repeat(30)}\n新郎：${$("#groomLook").value||"（未填）"}\n新娘：${$("#brideLook").value||"（未填）"}\n\n`+
  "逐世檢查清單：\n□ 三世同一面孔（用首幀參考圖＋造型鎖定文字）\n□ 服裝跟年代（古代／民國／現代）\n□ 生成平台開角色一致性／面孔參考功能\n□ 先出低清樣片核對面孔，先至出高清\n□ AI 片段標明來源平台入鳴謝清單\n")}
 /* 4 travel map (local simplified route, no map tiles) */
@@ -1337,8 +3746,8 @@ function anniGen(){const y=+$("#anniYear").value,g=$("#groom").value,b=$("#bride
  v2Status("#anniStatus",`已加入 ${y} 週年（${ANNI[y]}）續集 ${scenes.length} 場到分鏡尾。`);toast("週年續集生成 ✓")}
 function capsuleExport(){const y=+$("#anniYear").value;
  const open=new Date();open.setFullYear(open.getFullYear()+y);
- dlText("wedfilm-time-capsule.json",JSON.stringify({
-  app:"WedFilm Studio 時光膠囊",sealedAt:new Date().toISOString(),openAfter:open.toISOString(),
+ dlText("joywed-time-capsule.json",JSON.stringify({
+  app:"JoyWed Studio 時光膠囊",sealedAt:new Date().toISOString(),openAfter:open.toISOString(),
   anniversaryYears:y,groom:$("#groom").value,bride:$("#bride").value,
   weddingDate:$("#wdate").value,venue:$("#venue").value,story:$("#story").value,
   scenes:state.scenes.map(s=>({title:s.title,caption:s.caption,narration:s.narration})),
@@ -1374,13 +3783,138 @@ function adGen(){$("#adText").value=state.scenes.map(adLine).join("\n");
 function adExport(){if(!$("#adText").value.trim())adGen();
  let acc=0;const srt=state.scenes.map((s,i)=>{const a=acc;acc+=+s.seconds||6;
   return `${i+1}\n${srtTime(a)} --> ${srtTime(acc)}\n[畫面描述] ${adLine(s,i)}\n`}).join("\n");
- dlText("wedfilm-audio-description.txt","口述影像稿（畫面描述軌）\n"+"=".repeat(30)+"\n"+$("#adText").value+
+ dlText("joywed-audio-description.txt","口述影像稿（畫面描述軌）\n"+"=".repeat(30)+"\n"+$("#adText").value+
   "\n\n用法：錄製描述旁白，喺原片旁白停頓位讀出；或即場用朗讀功能。");
- dlText("wedfilm-audio-description.srt",srt)}
+ dlText("joywed-audio-description.srt",srt)}
 function adRead(){const s=state.scenes[curScene];if(!s||!window.speechSynthesis)return;
  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(adLine(s,curScene));
  const v=speechSynthesis.getVoices().find(v=>/yue|zh-HK|Cantonese/i.test(v.lang+v.name));
  if(v)u.voice=v;u.lang=v?.lang||"zh-HK";u.rate=.92;speechSynthesis.speak(u)}
+
+/* ---------- v2.1 guest blessing QR ---------- */
+const BLESS_PUBLIC="https://matthewksc1219.github.io/wedfilm-studio/";
+const BLESS_STYLES={rose:["#fff5f7","#ffe3ea","#a03a54","🌸"],gold:["#fffaf0","#f7e7c3","#8a6a1f","✨"],
+ church:["#f4f8ff","#e2ecfb","#33527a","⛪"],forest:["#f2faf3","#dcefe0","#2f6b3c","🌿"]};
+function validEndpoint(u){try{const x=new URL(u);return x.protocol==="https:"?x.href:""}catch(e){return ""}}
+function blessLink(){const u=new URL(BLESS_PUBLIC);u.searchParams.set("bless","1");
+ const g=$("#groom").value.trim().slice(0,30),b=$("#bride").value.trim().slice(0,30),d=$("#wdate").value;
+ if(g)u.searchParams.set("g",g);if(b)u.searchParams.set("b",b);if(d)u.searchParams.set("d",d);
+ const ep=validEndpoint(localStorage.getItem("wedfilm-bless-endpoint")||"");
+ if(ep&&$("#blessEpInQr")?.checked)u.searchParams.set("ep",ep);
+ return u.href}
+function drawQr(canvas,text){const qr=qrcode(0,"M");qr.addData(text,"Byte");qr.make();
+ const n=qr.getModuleCount(),quiet=4,cell=Math.floor(canvas.width/(n+quiet*2)),off=Math.floor((canvas.width-cell*n)/2);
+ const x=canvas.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,canvas.width,canvas.height);x.fillStyle="#1d1417";
+ for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(qr.isDark(r,c))x.fillRect(off+c*cell,off+r*cell,cell,cell);
+ return n}
+function renderBlessQr(){const link=blessLink();drawQr($("#blessQrCanvas"),link);
+ $("#blessQrLink").textContent=link;return link}
+function blessTableCard(){const link=renderBlessQr();
+ const c=document.createElement("canvas");c.width=1240;c.height=1748;const x=c.getContext("2d");
+ const g=x.createLinearGradient(0,0,0,1748);g.addColorStop(0,"#fff7f8");g.addColorStop(1,"#ffe9ee");
+ x.fillStyle=g;x.fillRect(0,0,1240,1748);
+ x.strokeStyle="#c2506b";x.lineWidth=6;x.strokeRect(48,48,1144,1652);
+ x.textAlign="center";x.fillStyle="#a03a54";
+ x.font="90px serif";x.fillText("💌",620,210);
+ x.font="700 76px 'PingFang HK','Microsoft JhengHei',sans-serif";
+ x.fillText("掃碼送上祝福",620,330);
+ x.font="44px 'PingFang HK',sans-serif";x.fillStyle="#6b4a52";
+ x.fillText("Scan to send your blessing",620,400);
+ const names=`${$("#groom").value||"新郎"} & ${$("#bride").value||"新娘"}`;
+ x.font="700 64px 'PingFang HK',sans-serif";x.fillStyle="#7a2e42";x.fillText(names,620,510);
+ if($("#wdate").value){x.font="46px sans-serif";x.fillStyle="#6b4a52";x.fillText($("#wdate").value,620,585)}
+ const qrC=document.createElement("canvas");qrC.width=qrC.height=760;drawQr(qrC,link);
+ x.fillStyle="#fff";x.fillRect(220,650,800,800);x.drawImage(qrC,240,670,760,760);
+ x.font="42px 'PingFang HK',sans-serif";x.fillStyle="#6b4a52";
+ x.fillText("用手機相機掃描，寫低你嘅祝福",620,1545);
+ x.fillText("Point your phone camera at the code",620,1610);
+ x.font="32px sans-serif";x.fillText("囍影製作 JoyWed Studio · 冇廣告 · 唔收集敏感資料",620,1675);
+ c.toBlob(b=>download("joywed-blessing-qr-table-card.png",b),"image/png");toast("座枱卡 PNG 已下載，可列印 ✓")}
+const b64urlEncode=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const b64urlDecode=s=>decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/"))));
+function blessCodeOf(o){return "WFB1."+b64urlEncode(JSON.stringify(o))}
+function parseBlessCode(text){const m=String(text||"").match(/WFB1\.([A-Za-z0-9_-]+)/);if(!m)return null;
+ try{const o=JSON.parse(b64urlDecode(m[1]));
+  const name=String(o.n||"").trim().slice(0,30),msg=String(o.m||"").trim().slice(0,200);
+  if(!name||!msg)return null;
+  return {name,msg,style:BLESS_STYLES[o.s]?o.s:"rose",at:o.at||new Date().toISOString(),consent:!!o.c}}catch(e){return null}}
+function blessImport(){const raw=$("#blessImport").value;const codes=raw.match(/WFB1\.[A-Za-z0-9_-]+/g)||[];
+ if(!codes.length){toast("搵唔到祝福碼，貼上賓客傳返嘅 WFB1.… 碼");return}
+ const l=getBless();let added=0;
+ codes.forEach(code=>{const b=parseBlessCode(code);if(b&&!l.some(x=>x.name===b.name&&x.msg===b.msg)){l.push(b);added++}});
+ localStorage.setItem(blessKey,JSON.stringify(l));renderBless();$("#blessImport").value="";
+ toast(added?`已匯入 ${added} 個祝福 ✓`:"祝福已存在或格式唔啱")}
+function saveBlessEndpoint(){const raw=$("#blessEndpoint").value.trim();
+ if(!raw){localStorage.removeItem("wedfilm-bless-endpoint");v2Status("#blessEpStatus","未設定端點：賓客用 WhatsApp／分享傳回祝福。");renderBlessQr();return}
+ const ep=validEndpoint(raw);
+ if(!ep){v2Status("#blessEpStatus","⚠ 端點必須係有效 https 網址，未儲存。");toast("端點要 https");return}
+ localStorage.setItem("wedfilm-bless-endpoint",ep);
+ v2Status("#blessEpStatus","已儲存（只存你部裝置）。QR 已更新；賓客送出會直接傳去你嘅端點。");
+ renderBlessQr();toast("收集端點已儲存 ✓")}
+function guestCardPng(name,msg,styleId,couple){const [c1,c2,ink,emo]=BLESS_STYLES[styleId]||BLESS_STYLES.rose;
+ const c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d");
+ const g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,c1);g.addColorStop(1,c2);
+ x.fillStyle=g;x.fillRect(0,0,1080,1350);x.strokeStyle=ink;x.lineWidth=5;x.strokeRect(44,44,992,1262);
+ x.textAlign="center";x.fillStyle=ink;x.font="110px serif";x.fillText(emo,540,230);
+ x.font="700 54px 'PingFang HK',sans-serif";x.fillText(couple||"新婚快樂",540,350);
+ x.font="46px 'PingFang HK',sans-serif";
+ const words=String(msg).split("");let line="",lines=[];
+ words.forEach(ch=>{if(x.measureText(line+ch).width>820){lines.push(line);line=ch}else line+=ch});
+ if(line)lines.push(line);
+ lines.slice(0,10).forEach((ln,i)=>x.fillText(ln,540,520+i*76));
+ x.font="700 52px 'PingFang HK',sans-serif";x.fillText("— "+name,540,520+Math.min(lines.length,10)*76+90);
+ x.font="34px sans-serif";x.globalAlpha=.75;x.fillText("囍影製作 JoyWed Studio",540,1240);x.globalAlpha=1;
+ c.toBlob(b=>download("joywed-blessing-card.png",b),"image/png")}
+async function guestSubmit(){const name=$("#guestName").value.trim().slice(0,30),
+ msg=$("#guestMsg").value.trim().slice(0,200),styleId=$("#guestStyle").value;
+ if(!name||!msg){toast("填埋稱呼同祝福先");return}
+ if(!$("#guestConsent").checked){toast("請先勾選同意，新人先可以用你嘅祝福");return}
+ const q=new URLSearchParams(location.search);
+ const couple=[q.get("g"),q.get("b")].filter(Boolean).join(" & ");
+ const payload={n:name,m:msg,s:styleId,c:1,at:new Date().toISOString()};
+ const code=blessCodeOf(payload);
+ $("#guestCode").value=code;$("#guestResult").hidden=false;
+ let done="多謝你嘅祝福！💌 請撳下面經 WhatsApp／分享傳返俾新人，或者下載祝福卡俾佢哋。";
+ const ep=validEndpoint(q.get("ep")||"");
+ if(ep){done="傳送緊去新人指定嘅收集位置…";$("#guestDone").textContent=done;
+  try{const r=await fetch(ep,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+   body:JSON.stringify({name,message:msg,style:styleId,couple,weddingDate:q.get("d")||"",consent:true,at:payload.at,code})});
+   done=r.ok?"多謝你嘅祝福！💌 已傳送去新人指定嘅收集位置；亦可以再經 WhatsApp 傳一次祝福碼穩陣啲。"
+    :`傳送未成功（${r.status}），請改用下面 WhatsApp／分享傳祝福碼俾新人。`;
+  }catch(e){done="傳送未成功（可能網絡或端點設定問題），請改用下面 WhatsApp／分享傳祝福碼俾新人。"}}
+ $("#guestDone").textContent=done;
+ const shareText=`💌 ${couple?couple+"，":""}${name} 送上祝福：${msg}\n祝福碼（新人匯入用）：${code}`;
+ $("#guestShare").onclick=async()=>{if(navigator.share){try{await navigator.share({text:shareText});return}catch(e){}}
+  window.open("https://wa.me/?text="+encodeURIComponent(shareText),"_blank")};
+ $("#guestCopy").onclick=async()=>{try{await navigator.clipboard.writeText(code);toast("祝福碼已複製 ✓")}catch(e){$("#guestCode").select();toast("請長按複製祝福碼")}};
+ $("#guestCardDl").onclick=()=>guestCardPng(name,msg,styleId,couple);
+ $("#guestResult").scrollIntoView({behavior:"smooth",block:"start"})}
+function initGuestMode(){const q=new URLSearchParams(location.search);
+ if(q.get("bless")!=="1")return false;
+ document.body.classList.add("guest");
+ const g=(q.get("g")||"").slice(0,30),b=(q.get("b")||"").slice(0,30),d=q.get("d")||"";
+ const couple=[g,b].filter(Boolean).join(" & ");
+ $("#guestTitle").textContent=couple?`送祝福俾 ${couple}`:"送上你嘅祝福";
+ $("#guestSub").textContent=(d?d+" · ":"")+"Send your blessing to the couple";
+ if(validEndpoint(q.get("ep")||""))$("#guestPrivacy").textContent=
+  "私隱說明：新人已設定自己嘅收集位置，撳「送出祝福」會將你嘅稱呼同祝福直接傳去新人指定嘅端點（唔經呢個程式嘅伺服器，我哋冇伺服器）。請唔好填電話、地址等敏感資料。";
+ $("#guestMsg").addEventListener("input",e=>$("#guestCount").textContent=e.target.value.length);
+ $("#guestStyle").addEventListener("change",e=>{$("#guestCard").className="guestCard cardStyle-"+e.target.value});
+ $("#guestSubmit").onclick=guestSubmit;
+ return true}
+function initBlessQr(){const ep=localStorage.getItem("wedfilm-bless-endpoint")||"";
+ if(ep)$("#blessEndpoint").value=ep;
+ v2Status("#blessEpStatus",ep?"已設定收集端點（只存你部裝置）。":"未設定端點：賓客用 WhatsApp／分享傳回祝福，一樣得。");
+ renderBlessQr();
+ $("#blessQrGen").onclick=()=>{renderBlessQr();toast("祝福 QR 已生成 ✓")};
+ $("#blessTableCard").onclick=blessTableCard;
+ $("#blessQrCopy").onclick=async()=>{try{await navigator.clipboard.writeText(blessLink());toast("祝福連結已複製 ✓")}catch(e){toast(blessLink())}};
+ $("#blessEpSave").onclick=saveBlessEndpoint;
+ $("#blessEpClear").onclick=()=>{$("#blessEndpoint").value="";saveBlessEndpoint()};
+ $("#blessEpInQr").onchange=renderBlessQr;
+ $("#blessImportBtn").onclick=blessImport;
+ ["groom","bride","wdate"].forEach(id=>$("#"+id).addEventListener("input",renderBlessQr))}
+
 /* wire up */
 document.addEventListener("DOMContentLoaded",()=>{
  $("#sdeFiles").onchange=e=>sdeImport(e.target.files);
@@ -1390,23 +3924,23 @@ document.addEventListener("DOMContentLoaded",()=>{
  $("#blessAdd").onclick=blessAdd;
  $("#blessPhoto").onchange=e=>handleFiles(e.target.files);
  $("#blessToScenes").onclick=blessToScenes;
- $("#blessExport").onclick=blessExport;renderBless();
+ $("#blessExport").onclick=blessExport;renderBless();initBlessQr();initGuestMode();
  renderRestoreSel();
  $("#restoreBtn").onclick=restoreDraw;
- $("#restoreDl").onclick=()=>{$("#restoreCanvas").toBlob(b=>download("wedfilm-restored-photo.png",b),"image/png")};
- $("#restorePrompt").onclick=()=>dlText("wedfilm-photo-restore-prompt.txt",
+ $("#restoreDl").onclick=()=>{$("#restoreCanvas").toBlob(b=>download("joywed-restored-photo.png",b),"image/png")};
+ $("#restorePrompt").onclick=()=>dlText("joywed-photo-restore-prompt.txt",
   "舊相修復／上色 AI 提示詞\n"+"=".repeat(30)+"\n中文：修復呢張舊婚禮相片，去除摺痕同污漬、校正褪色、提升清晰度，保持人物面孔同服裝原貌唔好變樣；如黑白相，自然上色，膚色同年代服裝顏色要合理。\nEnglish: Restore this old wedding photo: remove creases and stains, correct fading, enhance clarity, keep faces and outfits unchanged; if black-and-white, colorize naturally with period-accurate colors.\n\n注意：上載舊相去 AI 平台前，考慮私隱同平台條款；修復版標明 AI 輔助。");
  $("#lockEras").onclick=lockEras;$("#lockSheet").onclick=lockSheet;
  $("#mapDraw").onclick=()=>mapDraw(1);$("#mapPlay").onclick=mapPlay;
  $("#mapToScene").onclick=mapToScene;
- $("#mapDl").onclick=()=>{mapDraw(1);$("#mapCanvas").toBlob(b=>download("wedfilm-travel-map.png",b),"image/png")};
+ $("#mapDl").onclick=()=>{mapDraw(1);$("#mapCanvas").toBlob(b=>download("joywed-travel-map.png",b),"image/png")};
  mapDraw(1);
  $("#anniGen").onclick=anniGen;$("#capsuleExport").onclick=capsuleExport;
  renderClients();
  $("#clientSave").onclick=clientSave;$("#clientLoad").onclick=clientLoad;
  $("#clientDel").onclick=clientDel;
  $("#clientExport").onclick=()=>{const cs=getClients();
-  dlText("wedfilm-clients.txt","客戶清單（本機）\n"+"=".repeat(30)+"\n"+
+  dlText("joywed-clients.txt","客戶清單（本機）\n"+"=".repeat(30)+"\n"+
    Object.entries(cs).map(([n,c])=>`- ${n}｜${c.groom} & ${c.bride}｜婚期 ${c.date||"未定"}｜${c.scenes?.length||0} 場｜儲存於 ${c.savedAt}`).join("\n"))};
  $("#adGen").onclick=adGen;$("#adExport").onclick=adExport;$("#adRead").onclick=adRead;
  const obs=new MutationObserver(()=>renderRestoreSel());
