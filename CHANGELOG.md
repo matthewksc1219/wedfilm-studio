@@ -5,6 +5,7 @@
 - 賓客祝福 QR code 完整功能：程式內嵌 QR 產生器（Kazuhiko Arase，MIT）本機生成真 QR，唔經外部 QR 服務；QR 連去公開 WebApp 祝福模式（只帶新人名字／婚禮日期），可下載婚禮風格 QR 座枱卡 PNG 列印（中英掃碼說明）。
 - 賓客祝福模式：掃碼即入簡化大字版面（長者易用），填稱呼（≤30 字）、祝福（≤200 字）、揀祝福卡風格、必須勾選同意（婚禮影片／現場播放使用）連私隱說明；送出三路——祝福碼經 WhatsApp／分享傳回新人、祝福卡 PNG 下載、或新人自帶 https 收集端點（Apps Script／Formspree 引導設定，只存裝置，放入 QR 有明示警告）直接 POST。
 - 新人端：生成 QR、複製連結、貼祝福碼／分享文字匯入清單（去重）、一鍵加入分鏡（沿用 v2）。
+- Google／Microsoft 收集路線：收集方式四揀（分享傳回／Google 表單／Microsoft 表單／自訂端點）；表單模式 QR 直連新人自己 Google Forms（回覆入 Sheets／Drive）或 Microsoft Forms（回覆入 OneDrive Excel），附欄位清單（稱呼／祝福／同意，關電郵收集）同 Apps Script Web App 程式碼範本（祝福寫入新人自己 Sheet）；OneDrive 冇匿名寫入 API，誠實講明經 Forms；支援匯入 Sheets／Excel 匯出 CSV 入祝福清單。資料入新人自己雲端，唔經我哋伺服器。
 - 安全私隱：端點只接受 https、匯出專案預設剔除端點（可選包含）、唔收集敏感資料、全版冇廣告、MIT、Key 只存裝置。誠實架構：本程式冇自己後端，冇端點時要賓客分享傳回，唔扮自動收集。
 
 ## v2.0.0 — 2026-12-20

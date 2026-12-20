@@ -424,6 +424,34 @@ body:not(.contrast) .guestCard{color:var(--ink)}
   <p class="hint">QR 只帶新人名字同婚禮日期，唔帶電話、地址等私人資料。</p>
  </div>
 </div>
+
+<h3>收集方式</h3>
+<p class="hint">四種任揀，資料全部入你自己帳戶／裝置，唔經我哋伺服器（我哋冇伺服器）。要用 Google／Microsoft 路線，你要有自己嘅 Google 或 Microsoft 帳戶，免費額度一般夠婚禮用。</p>
+<label>收集方式</label>
+<select id="blessMethod">
+ <option value="share">分享傳回（預設，唔使帳戶：賓客掃碼寫祝福，WhatsApp 傳祝福碼返嚟）</option>
+ <option value="google-form">Google 表單（QR 直連你嘅 Google Forms，回覆自動入 Google Sheets／Drive）</option>
+ <option value="ms-form">Microsoft 表單（QR 直連你嘅 Microsoft Forms，回覆入 OneDrive Excel）</option>
+ <option value="endpoint">自訂端點（Apps Script／Formspree，賓客喺祝福頁直接傳送）</option>
+</select>
+<div id="blessFormBox" hidden>
+ <label>你嘅表單連結（https）</label>
+ <input type="url" id="blessFormUrl" placeholder="Google：https://docs.google.com/forms/… 或 https://forms.gle/…；Microsoft：https://forms.office.com/…">
+ <p class="hint" id="blessFormStatus"></p>
+</div>
+<details><summary>📋 Google 路線引導（Forms 入 Drive／Sheets）</summary>
+<p class="hint"><b>方法 A（最易）：Google Forms 表單連結模式。</b>① 用你自己 Google 帳戶去 forms.google.com 開新表單，照下面欄位清單建立；② 表單設定：<b>關閉「收集電郵地址」</b>（唔好收賓客電郵）、回覆唔好限制登入（賓客唔使有 Google 帳戶都填到）；③ 「回覆」分頁連結 Google Sheets，回覆自動入你 Drive 嘅試算表；④ 複製表單連結貼上上面，QR 就會直連你表單；⑤ 婚禮後喺 Sheets 匯出 CSV，喺下面「匯入 CSV」入祝福清單。</p>
+<p class="hint"><b>欄位清單（照抄）：</b>1) 你嘅稱呼（簡答，必填）2) 祝福說話（段落，必填）3) 同意：我同意新人喺婚禮影片同現場播放使用我嘅稱呼同祝福文字（核取方塊，必填，選項「同意」）。唔好加電話／地址欄位。</p>
+<div class="row"><button class="btn soft small" id="copyGoogleFields">複製 Google 表單欄位清單</button></div>
+<p class="hint"><b>方法 B：Apps Script Web App 端點模式</b>（賓客用本程式祝福頁，祝福直接寫入你 Google Sheet）。① 開你嘅 Google Sheet → 擴充功能 → Apps Script，貼上下面範本；② 部署 → 新增部署 → 網頁應用程式：執行身分「我」、存取權「任何人」（唔好揀只限自己，賓客先傳到；範本只寫入祝福欄，唔會俾人讀你檔案）；③ 複製 Web App 網址，貼去下面「自動收集端點」儲存，收集方式揀「自訂端點」；④ 私隱：Sheet 只你帳戶睇到，唔好公開分享試算表連結。</p>
+<div class="row"><button class="btn soft small" id="copyAppsScript">複製 Apps Script 程式碼範本</button>
+<button class="btn ghost small" id="dlAppsScript">下載範本 .gs</button></div>
+</details>
+<details><summary>📋 Microsoft 路線引導（Forms 入 OneDrive Excel）</summary>
+<p class="hint">OneDrive 本身冇公開寫入 API 俾匿名賓客直接寫入，唔可以扮直連；正確做法係經 <b>Microsoft Forms</b>：① 用你自己 Microsoft 帳戶去 forms.office.com 開新表單，照欄位清單建立；② 設定：任何人可回覆（賓客唔使登入）、<b>唔好收集姓名電郵</b>（匿名回覆）；③ 回覆會自動入你 OneDrive 嘅 Excel 活頁簿；④ 複製表單連結貼上上面，QR 直連你表單；⑤ 之後喺 Excel 匯出 CSV，喺下面「匯入 CSV」入祝福清單。</p>
+<p class="hint"><b>欄位清單（照抄）：</b>1) 你嘅稱呼（文字，必填）2) 祝福說話（長文字，必填）3) 同意：我同意新人喺婚禮影片同現場播放使用我嘅稱呼同祝福文字（選擇，必填，選項「同意」）。唔好加電話／地址欄位。</p>
+<div class="row"><button class="btn soft small" id="copyMsFields">複製 Microsoft 表單欄位清單</button></div>
+</details>
 <details><summary>⚙ 自動收集端點（可選，自己嘅 Google Apps Script／Formspree）</summary>
 <p class="hint">設定後，賓客掃碼送出時會直接 POST 去你指定嘅 https 端點（例如你自己嘅 Google Apps Script 網頁應用程式或 Formspree 表單），資料去你自己帳戶，唔經我哋。端點只存你部裝置；放入 QR 後，掃碼嘅人都睇得到端點網址，所以端點唔好放任何密碼／密鑰，並建議喺你嘅服務設定限流同審核。未設定就用 WhatsApp／分享傳回，一樣得。</p>
 <label>收集端點 URL（https）</label>
@@ -436,7 +464,9 @@ body:not(.contrast) .guestCard{color:var(--ink)}
 <h3>匯入賓客祝福</h3>
 <p class="hint">貼上賓客傳返嘅祝福碼、分享文字或者連結，一撳匯入清單；之後「將祝福加入分鏡」入謝幕前。</p>
 <textarea id="blessImport" rows="3" placeholder="貼上祝福碼 WFB1.… 或者成段分享文字"></textarea>
-<div class="row"><button class="btn soft small" id="blessImportBtn">匯入祝福碼</button></div>
+<div class="row"><button class="btn soft small" id="blessImportBtn">匯入祝福碼</button>
+<label class="btn soft small" style="margin:0">匯入 Google Sheets／Excel CSV<input type="file" id="blessCsv" accept=".csv,text/csv" hidden></label></div>
+<p class="hint">CSV 匯入：喺 Google Sheets／OneDrive Excel 匯出 CSV 後揀檔案，程式自動對應「稱呼／名字」同「祝福」欄位入清單（去重）。</p>
 <div class="two"><div><label>賓客名字</label><input type="text" id="blessName" maxlength="30" placeholder="例如：阿 May"></div>
 <div><label>祝福說話</label><input type="text" id="blessMsg" maxlength="200" placeholder="例如：白頭到老，永結同心！"></div></div>
 <div class="row"><button class="btn soft small" id="blessAdd">＋ 手動加入祝福</button>
@@ -3796,11 +3826,12 @@ const BLESS_PUBLIC="https://matthewksc1219.github.io/wedfilm-studio/";
 const BLESS_STYLES={rose:["#fff5f7","#ffe3ea","#a03a54","🌸"],gold:["#fffaf0","#f7e7c3","#8a6a1f","✨"],
  church:["#f4f8ff","#e2ecfb","#33527a","⛪"],forest:["#f2faf3","#dcefe0","#2f6b3c","🌿"]};
 function validEndpoint(u){try{const x=new URL(u);return x.protocol==="https:"?x.href:""}catch(e){return ""}}
-function blessLink(){const u=new URL(BLESS_PUBLIC);u.searchParams.set("bless","1");
+function blessLink(){const form=blessFormLink();if(form)return form;
+ const u=new URL(BLESS_PUBLIC);u.searchParams.set("bless","1");
  const g=$("#groom").value.trim().slice(0,30),b=$("#bride").value.trim().slice(0,30),d=$("#wdate").value;
  if(g)u.searchParams.set("g",g);if(b)u.searchParams.set("b",b);if(d)u.searchParams.set("d",d);
  const ep=validEndpoint(localStorage.getItem("wedfilm-bless-endpoint")||"");
- if(ep&&$("#blessEpInQr")?.checked)u.searchParams.set("ep",ep);
+ if(ep&&blessMethod()==="endpoint"&&$("#blessEpInQr")?.checked)u.searchParams.set("ep",ep);
  return u.href}
 function drawQr(canvas,text){const qr=qrcode(0,"M");qr.addData(text,"Byte");qr.make();
  const n=qr.getModuleCount(),quiet=4,cell=Math.floor(canvas.width/(n+quiet*2)),off=Math.floor((canvas.width-cell*n)/2);
@@ -3902,6 +3933,82 @@ function initGuestMode(){const q=new URLSearchParams(location.search);
  $("#guestStyle").addEventListener("change",e=>{$("#guestCard").className="guestCard cardStyle-"+e.target.value});
  $("#guestSubmit").onclick=guestSubmit;
  return true}
+
+/* v2.1b Google/Microsoft collect routes + CSV import */
+const FORM_HOSTS={"google-form":["docs.google.com","forms.gle"],"ms-form":["forms.office.com","forms.microsoft.com"]};
+function blessMethod(){return $("#blessMethod")?.value||localStorage.getItem("wedfilm-bless-method")||"share"}
+function validFormUrl(method,raw){const u=validEndpoint(raw||"");if(!u)return "";
+ try{const h=new URL(u).hostname;return (FORM_HOSTS[method]||[]).includes(h)?u:""}catch(e){return ""}}
+function blessFormLink(){const m=blessMethod();
+ if(m==="google-form"||m==="ms-form")return validFormUrl(m,$("#blessFormUrl")?.value.trim()||localStorage.getItem("wedfilm-bless-formurl")||"");
+ return ""}
+const APPS_SCRIPT_TEMPLATE=`// 囍影製作 JoyWed Studio — 賓客祝福收集（寫入你自己嘅 Google Sheet）
+// 用法：Google Sheet → 擴充功能 → Apps Script，貼上呢段；
+// 部署 → 新增部署 → 網頁應用程式：執行身分「我」、存取權「任何人」。
+// 複製 Web App 網址，貼入囍影製作「自動收集端點」。
+function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  var data = {};
+  try { data = JSON.parse(e.postData.contents); } catch (err) {}
+  var name = String(data.name || "").slice(0, 30);
+  var message = String(data.message || "").slice(0, 200);
+  if (!name || !message || data.consent !== true) {
+    return ContentService.createTextOutput(JSON.stringify({ok:false,error:"missing fields or consent"}))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  sheet.appendRow([new Date(), name, message, String(data.style||""), String(data.couple||""), "同意"]);
+  return ContentService.createTextOutput(JSON.stringify({ok:true}))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+const FORM_FIELDS_TEXT=`賓客祝福表單欄位清單（照抄建立）
+1. 你嘅稱呼 — 簡答／文字，必填
+2. 祝福說話 — 段落／長文字，必填
+3. 同意：我同意新人喺婚禮影片同現場播放使用我嘅稱呼同祝福文字 — 核取方塊／選擇，必填，選項「同意」
+設定提醒：關閉收集電郵、任何人可回覆（唔使登入）、唔好加電話／地址欄位。`;
+function parseCsv(text){const rows=[];let row=[],cell="",quoted=false;
+ for(let i=0;i<text.length;i++){const ch=text[i];
+  if(quoted){if(ch==='"'){if(text[i+1]==='"'){cell+='"';i++}else quoted=false}else cell+=ch}
+  else if(ch==='"')quoted=true;
+  else if(ch===","){row.push(cell);cell=""}
+  else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&text[i+1]==="\n")i++;row.push(cell);cell="";
+   if(row.some(c=>c.trim()))rows.push(row);row=[]}
+  else cell+=ch}
+ row.push(cell);if(row.some(c=>c.trim()))rows.push(row);return rows}
+async function blessCsvImport(file){try{const rows=parseCsv(await file.text());
+ if(rows.length<2){toast("CSV 冇資料行");return}
+ const head=rows[0].map(h=>h.trim().toLowerCase());
+ const nameIdx=head.findIndex(h=>/稱呼|名字|姓名|name/.test(h));
+ const msgIdx=head.findIndex(h=>/祝福|說話|message|blessing/.test(h));
+ if(nameIdx<0||msgIdx<0){toast("CSV 搵唔到「稱呼」同「祝福」欄位，檢查表頭");return}
+ const l=getBless();let added=0;
+ rows.slice(1).forEach(r=>{const name=String(r[nameIdx]||"").trim().slice(0,30),
+  msg=String(r[msgIdx]||"").trim().slice(0,200);
+  if(name&&msg&&!l.some(x=>x.name===name&&x.msg===msg)){l.push({name,msg,style:"rose",at:new Date().toISOString(),consent:true});added++}});
+ localStorage.setItem(blessKey,JSON.stringify(l));renderBless();
+ toast(added?`CSV 已匯入 ${added} 個祝福 ✓`:"CSV 祝福已存在或冇新資料");
+ }catch(e){toast("CSV 匯入失敗："+e.message)}}
+function renderBlessMethod(){const m=blessMethod();
+ $("#blessMethod").value=m;
+ $("#blessFormBox").hidden=!(m==="google-form"||m==="ms-form");
+ const raw=$("#blessFormUrl").value.trim();
+ if(m==="google-form"||m==="ms-form"){
+  $("#blessFormStatus").textContent=!raw?"貼上你嘅表單連結，QR 就會直連表單（未貼之前 QR 用分享傳回模式）。"
+   :validFormUrl(m,raw)?"✓ 表單連結有效，QR 已直連你嘅表單；回覆入你自己雲端。"
+   :"⚠ 連結唔啱："+(m==="google-form"?"要 docs.google.com/forms 或 forms.gle 連結。":"要 forms.office.com 或 forms.microsoft.com 連結。")}
+ renderBlessQr()}
+function initBlessRoutes(){
+ $("#blessMethod").value=localStorage.getItem("wedfilm-bless-method")||"share";
+ $("#blessFormUrl").value=localStorage.getItem("wedfilm-bless-formurl")||"";
+ $("#blessMethod").onchange=e=>{localStorage.setItem("wedfilm-bless-method",e.target.value);renderBlessMethod()};
+ $("#blessFormUrl").addEventListener("input",e=>{localStorage.setItem("wedfilm-bless-formurl",e.target.value.trim());renderBlessMethod()});
+ const copy=async(text,msg)=>{try{await navigator.clipboard.writeText(text);toast(msg)}catch(e){toast("複製失敗，請手動複製")}};
+ $("#copyGoogleFields").onclick=()=>copy(FORM_FIELDS_TEXT,"欄位清單已複製 ✓");
+ $("#copyMsFields").onclick=()=>copy(FORM_FIELDS_TEXT,"欄位清單已複製 ✓");
+ $("#copyAppsScript").onclick=()=>copy(APPS_SCRIPT_TEMPLATE,"Apps Script 範本已複製 ✓");
+ $("#dlAppsScript").onclick=()=>dlText("joywed-blessing-apps-script.gs",APPS_SCRIPT_TEMPLATE);
+ $("#blessCsv").onchange=e=>{if(e.target.files[0])blessCsvImport(e.target.files[0]);e.target.value=""};
+ renderBlessMethod()}
+
 function initBlessQr(){const ep=localStorage.getItem("wedfilm-bless-endpoint")||"";
  if(ep)$("#blessEndpoint").value=ep;
  v2Status("#blessEpStatus",ep?"已設定收集端點（只存你部裝置）。":"未設定端點：賓客用 WhatsApp／分享傳回祝福，一樣得。");
@@ -3924,7 +4031,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  $("#blessAdd").onclick=blessAdd;
  $("#blessPhoto").onchange=e=>handleFiles(e.target.files);
  $("#blessToScenes").onclick=blessToScenes;
- $("#blessExport").onclick=blessExport;renderBless();initBlessQr();initGuestMode();
+ $("#blessExport").onclick=blessExport;renderBless();initBlessQr();initBlessRoutes();initGuestMode();
  renderRestoreSel();
  $("#restoreBtn").onclick=restoreDraw;
  $("#restoreDl").onclick=()=>{$("#restoreCanvas").toBlob(b=>download("joywed-restored-photo.png",b),"image/png")};
